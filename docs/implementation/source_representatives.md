@@ -192,6 +192,55 @@ a source correspondence is supplied, the operation additionally compares
 source and computed degree zero interval multisets before returning source
 memberships; equal intervals alone cannot identify individual reduction choices.
 
+## Sparse graphs on periodic point clouds
+
+The [sampled component filtration](../src/reference/source_representatives.md#components-at-sampled-density-cutoffs-and-radii)
+keeps the density cutoff and connection radius independent. The goal at each
+grade is to preserve the partition of the active rows and hence the basis
+and maps of $H_0$. This allows us to omit most edges of a dense graph.
+
+We process radii in increasing order. For each radius, insert observations
+in decreasing order of score, settling ties by row ID. At a given cutoff
+we report the partition only after inserting all rows that meet it.
+When a row enters, restore its edges to earlier rows from smaller radii.
+They remain legal because the radius has increased. The insertion order is
+the same in every pass, so the opposite endpoint is already present.
+
+To find any missing connections, we use a spatial tree. Each node bounds
+a set of observations by a coordinate box. On a periodic axis we first
+reduce coordinates modulo the period. For a point outside an interval we
+compare the direct distance to the nearer end with the distance through the
+seam to the other end. Summing the squared distances to the intervals gives
+a lower bound for the squared distance to every observation in the box.
+The common integer unit represents the coordinates, periods and radii
+exactly, including the binary values supplied as floating point numbers.
+
+A box beyond the radius contributes no edge. We can also skip a box if all
+its active rows already belong to the component of the new row. Otherwise
+we descend until we either justify one of these omissions or test an actual
+point. Whenever a neighbor lies in another component, we keep that edge and
+unite the two components. By induction on the insertion order, every neighbor
+ends up connected to the new row and every union has a legal edge as witness.
+This proves that the partitions agree with the full graph. Each pass adds
+at most one fewer edge than the number of active rows when that number is
+positive. It need not preserve graph cycles.
+
+An inclusion takes the class of a row to the class of that same row. Since
+the sparse and full graphs have the same partitions, their inclusion matrices
+in the observation bases agree. Dropping coordinates can only shorten the
+distance, so it suffices to check activity and follow row IDs under projection.
+A general map of rows can lengthen edges. At each radius we check every source
+edge at the lowest sampled cutoff for that radius, including edges omitted
+from the sparse graph. This covers every stricter cutoff at that radius.
+Both routes around any naturality square take a row to the class of its image.
+
+The spatial index uses storage proportional to the number of coordinates in
+the cloud. Each sampled grade stores one component label per row and the
+module stores sparse maps on covers. The cover matrix uses one bit per pair
+of grades. A sample with holes also needs its order relation. No matrix of
+pairwise distances is stored. A search can still visit every point, and
+checking a general map on a dense graph can take quadratic time per radius.
+
 ## Minimize support within one homology class
 
 At a fixed parameter, all cycles homologous to $z$ have the form
