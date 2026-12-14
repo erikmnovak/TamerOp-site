@@ -8,6 +8,10 @@ develops examples of cycles, fillings, cocycles and component memberships;
 the [implementation account](../../implementation/source_representatives.md)
 explains the equations behind their checks.
 
+For a point cloud with density scores, see [components at sampled cutoffs
+and radii](#components-at-sampled-density-cutoffs-and-radii). You can follow
+the class of each observation directly, without choosing a slice.
+
 ## Retention and ordinary queries
 
 `persistence_diagram(data, filtration; source=true)` and
@@ -286,3 +290,117 @@ To express a selected image in a finite homology module on source cells, use
 The routine checks that basis but relies on the declared correspondence with
 module coordinates. See the
 [selected vector source link](modules.md#link-to-retained-source-cycles).
+
+## Components at sampled density cutoffs and radii
+
+The following operations require TamerOp 0.2.1 or later.
+
+At a single density cutoff, increasing the connection radius can bring two
+peaks together. We can also lower the cutoff and let observations between
+the peaks form a path. To keep both possibilities, use a
+`ComponentFiltration`. Its grades are pairs `(cutoff, radius)`. At `(q,r)`,
+an observation is active if its score is at least `q`. Active observations
+are adjacent if their distance is at most `r`. Thus `(q,r)` precedes
+`(s,t)` when $q\ge s$ and $r\le t$.
+
+### Two ways to connect the same peaks
+
+These observations agree in their first two angles. Their last angles are
+359°, 1° and 0°. The first two have the highest scores.
+
+```julia
+import TamerOp as OP
+
+cloud = OP.PointCloud([10 20 359; 10 20 1; 10 20 0])
+h = OP.component_filtration(cloud; scores=[9,9,4], periods=(360,360,360),
+                            cutoffs=[9,4], radii=[1,2])
+@assert OP.component_count(h; grade=(9,1)) == 2
+@assert OP.component_members(h; grade=(4,1), component=1) == [1,2,3]
+@assert OP.component_map(h; source=(9,1), target=(4,1)) == [1,1]
+@assert OP.merge_grades(h; peaks=(1,2)) == [(4,1), (9,2)]
+```
+
+The distance between 359° and 1° is 2°. Each lies 1° from 0°. At `(9,1)`
+the two active observations are separate. At `(4,1)` the third observation
+connects them. At `(9,2)` the first two are adjacent. Neither of these grades
+precedes the other. Their common upper bound `(4,2)` also connects the peaks,
+but the merger has already happened along either route.
+
+Use the original row IDs to select peaks. A peak must be active before its
+class can agree with another class. An empty list means that none of the
+sampled grades connected the pair. Passing `grades=[(9,1), (4,2)]` instead
+of the two axes would give just `[(4,2)]` for this pair. Minimality depends on
+which grades were sampled.
+
+### Reading the maps
+
+Each connected component gives a basis vector of ordinary, unreduced $H_0$.
+By default the field is $\mathbb F_2$. The keyword `field` also accepts
+rational, prime and real coefficient fields from `TamerOp.CoreModules`.
+The partition is independent of this choice. At each grade components are
+numbered in order of their smallest row ID. The number can change as
+observations enter. `components_at(h; grade)` lists the basis indices and
+member rows. `Advanced.component_labels(h; grade)` gives the inverse lookup,
+with zero for an inactive row.
+
+In the example, `[1,1]` sends both source components to target component 1.
+The corresponding structure matrix has one row and two columns. Projecting
+away the last angle also identifies the two components, even at the stricter
+grade. We can compare these maps directly.
+
+```julia
+u = OP.grade_index(h, (9,1))
+v = OP.grade_index(h, (4,1))
+M = OP.component_module(h)
+@assert OP.Advanced.structure_map(M; source=u, target=v) == [1 1]
+p = OP.project_components(h; coordinates=(1,2))
+@assert OP.component_count(p.target; grade=(9,1)) == 1
+@assert OP.Advanced.component(p.morphism, u) == [1 1]
+@assert OP.Advanced.check_morphism(p.morphism).valid
+```
+
+Projection preserves row IDs, including rows with identical projected
+coordinates. It keeps the scores unless you supply new ones. With new
+scores, every active row must still be active at its image grade.
+For two separately constructed clouds, supply `vertex_map` to
+`component_morphism`. Agreement of the grade sets and fields is required.
+A path connecting two image vertices is insufficient if the original
+vertices share an edge. Their images must coincide or share an edge as well.
+
+The [construction](../../implementation/source_representatives.md#sparse-graphs-on-periodic-point-clouds)
+retains component memberships and sparse witness edges. The distance uses
+the shortest difference in each periodic coordinate and the ordinary
+difference on a linear coordinate. Specify, for instance, `periods=(360,nothing)`
+for an angle in degrees and a linear measurement. Choose commensurate units
+before taking their Euclidean norm. Scores are supplied once, so a bandwidth
+used to estimate them is independent of the connection radius.
+
+On a full grid `OP.h0_presentation(h; syzygies=true)` computes a minimal
+presentation and retains its second differential. An irregular selection may
+have several incomparable first appearances of a vertex. The presentation
+shortcut requires the full grid. Membership, module, morphism and merger
+queries work on either sample.
+
+### Functions and result type
+
+Use `TamerOp.component_filtration`, `TamerOp.component_map` and
+`TamerOp.project_components` as above. The entries below use the names in
+`DataIngestion`, where these functions are defined. The result type and
+witness queries are available in `TamerOp.Advanced`.
+
+```@docs
+TamerOp.DataIngestion.ComponentFiltration
+TamerOp.DataIngestion.component_filtration
+TamerOp.component_summary
+TamerOp.component_grades
+TamerOp.grade_index
+TamerOp.component_module
+TamerOp.DataIngestion.component_map
+TamerOp.merge_grades
+TamerOp.DataIngestion.project_components
+TamerOp.component_morphism
+TamerOp.Advanced.component_labels(::TamerOp.DataIngestion.ComponentFiltration)
+TamerOp.Advanced.component_edges
+TamerOp.Advanced.check_component_filtration
+TamerOp.h0_presentation(::TamerOp.DataIngestion.ComponentFiltration)
+```
