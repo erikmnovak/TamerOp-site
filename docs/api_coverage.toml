@@ -50,21 +50,21 @@ bindings = [
 
 [[families]]
 id = "source_representatives"
-title = "Verified source representatives and component histories"
-question = "How do computed chains, cochains and components correspond to original source cells?"
+title = "Verified source representatives, component histories and point clouds"
+question = "Which source cells or observations represent a class, and where does it map?"
 owners = []
 guides = ["docs/tutorials/source_cells.ipynb"]
-example_status = "original_boundary_activity_and_H0_connectivity_oracles"
+example_status = "original_boundary_activity_and_H0_connectivity_oracles; periodic_components_and_projection_example"
 reference_status = "authored"
 reference_pages = ["docs/src/reference/source_representatives.md"]
-example_sources = ["docs/tutorials/source_cells.ipynb", "test/test_source_representatives.jl", "test/test_visualization_a91.jl"]
-review_status = "source_boundary_filtration_and_component_oracles; static_and_browser_acceptance"
+example_sources = ["docs/tutorials/source_cells.ipynb", "test/test_source_representatives.jl", "test/test_visualization_a91.jl", "test/test_data_pipeline.jl", "test/test_contracts.jl"]
+review_status = "source_boundary_filtration_and_component_oracles; static_and_browser_acceptance; sampled_components_checked_against_full_graphs"
 
 [[families]]
 id = "inputs"
 title = "Inputs, filtrations, construction options, budgets, and registries"
 question = "How do my data and a chosen filtration define the input module?"
-owners = ["TamerOp.DataTypes", "TamerOp.DataIngestion", "TamerOp.SyntheticData"]
+owners = ["TamerOp.DataTypes", "TamerOp.DataIngestion", "TamerOp.SyntheticData", "TamerOp.SparseMulticovers"]
 reference_pages = ["docs/src/reference/inputs.md", "docs/src/reference/visualization.md"]
 guides = ["docs/tutorials/source_cells.ipynb", "docs/ordinary_persistence.md", "docs/ingestion_options.md", "docs/tutorials/multicover.ipynb", "docs/rhomboid_depth.md", "docs/option_contracts.md"]
 example_sources = ["docs/tutorials/source_cells.ipynb", "docs/tutorials/multicover.ipynb", "test/test_visualization_a93.jl"]
@@ -77,7 +77,7 @@ backlog = ["Distinguish raw data, filtered complexes, and completed encodings", 
 id = "modules"
 title = "Finite posets, modules, morphisms, indicators, fringes, and flanges"
 question = "What spaces and maps does this finite mathematical object contain?"
-owners = ["TamerOp.FiniteFringe", "TamerOp.Modules", "TamerOp.AbelianCategories", "TamerOp.IndicatorTypes", "TamerOp.FlangeZn"]
+owners = ["TamerOp.FiniteFringe", "TamerOp.Modules", "TamerOp.AbelianCategories", "TamerOp.IndicatorTypes", "TamerOp.FlangeZn", "TamerOp.IndecomposableDecompositions"]
 reference_pages = ["docs/src/reference/modules.md", "docs/src/reference/decomposition.md"]
 guides = ["docs/tutorials/presentations.ipynb", "docs/recipes/build_module.md", "docs/tutorials/generated_submodules.ipynb", "docs/spaces_and_maps.md", "docs/persistence_modules.md", "docs/finite_encodings.md", "docs/indicator_presentations.md", "docs/tameness.md", "docs/math_categories.md", "docs/visualization.md"]
 example_sources = ["docs/build_scripts/check_presentations.jl", "test/test_visualization_a99.jl", "docs/tutorials/generated_submodules.ipynb", "docs/build_scripts/render_spaces_maps.jl", "docs/build_scripts/check_first_encoding.jl", "docs/build_scripts/check_indicator_presentations.jl", "docs/tutorials/inspect_encoding.ipynb"]
@@ -103,7 +103,7 @@ backlog = ["Write the selected box-presentation encode method and classifier que
 id = "complexes"
 title = "Chain complexes and ordinary persistence"
 question = "How do a filtered complex and its homology give spaces or intervals?"
-owners = ["TamerOp.ChainComplexes", "TamerOp.OrdinaryPersistence", "TamerOp.ModuleComplexes"]
+owners = ["TamerOp.ChainComplexes", "TamerOp.OrdinaryPersistence", "TamerOp.ModuleComplexes", "TamerOp.CohomologicalCoordinates", "TamerOp.CohomologyProducts", "TamerOp.TemporalPersistence", "TamerOp.ZigzagPersistence"]
 reference_pages = ["docs/src/reference/complexes.md", "docs/src/reference/ordinary_persistence.md", "docs/src/reference/persistence_variants.md"]
 guides = ["docs/recipes/relative_pair.md", "docs/tutorials/source_cells.ipynb", "docs/tutorials/complexes.ipynb", "docs/persistence_modules.md", "docs/ordinary_persistence.md", "docs/lazy_inspection.md"]
 example_sources = ["docs/build_scripts/check_relative_pair.jl", "docs/tutorials/source_cells.ipynb", "docs/tutorials/complexes.ipynb", "docs/build_scripts/check_first_encoding.jl", "docs/tutorials/ring.ipynb", "docs/tutorials/ordinary_analysis.ipynb"]
@@ -117,7 +117,7 @@ backlog = ["Document A116 diagram analysis and the copied in-memory interchange 
 id = "resolutions"
 title = "Resolutions and Betti or Bass data"
 question = "How is this module assembled from simpler objects?"
-owners = ["TamerOp.IndicatorResolutions"]
+owners = ["TamerOp.IndicatorResolutions", "TamerOp.H0Presentations", "TamerOp.RankExact"]
 reference_pages = ["docs/src/reference/resolutions.md"]
 guides = ["docs/tutorials/slices_diagrams.ipynb", "docs/tutorials/resolutions.ipynb", "docs/tameness.md", "docs/math_categories.md", "docs/lazy_inspection.md"]
 example_sources = ["docs/tutorials/resolutions.ipynb", "docs/build_scripts/check_resolution_views.jl"]
@@ -156,7 +156,7 @@ backlog = ["Complete method-level reference for specialized derived Kan construc
 id = "invariants"
 title = "Invariants, measures, slices, landscapes, images, and distances"
 question = "Which summary answers my question, and what information does it omit?"
-owners = ["TamerOp.Invariants", "TamerOp.InvariantCore", "TamerOp.SignedMeasures", "TamerOp.SliceInvariants", "TamerOp.Fibered2D", "TamerOp.MultiparameterImages"]
+owners = ["TamerOp.Invariants", "TamerOp.InvariantCore", "TamerOp.SignedMeasures", "TamerOp.SliceInvariants", "TamerOp.Fibered2D", "TamerOp.MultiparameterImages", "TamerOp.EndCurves", "TamerOp.Graphcodes", "TamerOp.Interleavings", "TamerOp.IntervalApproximations", "TamerOp.JordanInvariants", "TamerOp.MorphismMatchings", "TamerOp.PersistenceContours", "TamerOp.Pruning", "TamerOp.Stability"]
 reference_pages = ["docs/src/reference/invariants.md", "docs/src/reference/comparisons.md"]
 guides = ["docs/exact_matching.md", "docs/finite_encodings.md", "docs/tutorials/generalized_rank_queries.ipynb"]
 example_sources = ["docs/tutorials/generalized_rank_queries.ipynb", "docs/recipes/query_region_invariant.md", "test/fixtures/generalized_rank_examples.jl", "docs/tutorials/ordinary_analysis.ipynb", "docs/tutorials/distance_witness.ipynb"]
@@ -423,6 +423,23 @@ family = "source_representatives"
 
 [[overrides]]
 bindings = ["TamerOp.DataIngestion.optimize_representative"]
+family = "source_representatives"
+
+[[overrides]]
+bindings = [
+    "TamerOp.DataIngestion.ComponentFiltration",
+    "TamerOp.DataIngestion.component_filtration",
+    "TamerOp.DataIngestion.component_grades",
+    "TamerOp.DataIngestion.grade_index",
+    "TamerOp.DataIngestion.component_module",
+    "TamerOp.DataIngestion.component_map",
+    "TamerOp.DataIngestion.component_summary",
+    "TamerOp.DataIngestion.merge_grades",
+    "TamerOp.DataIngestion.component_morphism",
+    "TamerOp.DataIngestion.project_components",
+    "TamerOp.DataIngestion.component_edges",
+    "TamerOp.DataIngestion.check_component_filtration",
+]
 family = "source_representatives"
 
 [[overrides]]
