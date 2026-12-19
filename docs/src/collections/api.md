@@ -44,6 +44,7 @@ method-specific help in Julia.
 | Task | Operations to look up | Guide |
 | --- | --- | --- |
 | Retain a finite description | `OP.encode`, `OP.encoding_poset`, `OP.encoding_map` | [Finite encodings](../../finite_encodings.md) |
+| Read a presentation or graded chain complex | `OP.read_scc`, `OP.scc_summary`, `OP.encode`, `OP.write_scc` | [SCC2020 and mpfree](../guides/scc2020.md) |
 | Query spaces and maps | `OP.dimensions`, `OA.locate`, `OA.structure_map` | [Exploring spaces and maps](../../spaces_and_maps.md) |
 | Request deferred computations | `OP.describe`, `OP.encoding_module` | [Inspection and explicit computation](../../lazy_inspection.md) |
 | Compute an ordinary barcode | `OP.persistence_diagram`, `OP.cubical_persistence` | [Ordinary persistence](../../ordinary_persistence.md) |

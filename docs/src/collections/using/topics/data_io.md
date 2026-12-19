@@ -8,6 +8,12 @@ available for further questions. [Keeping a selected mathematical
 view](../../../../tutorials/live_inspection.ipynb) follows this choice through an encoding
 and the parameter queries we want to recover.
 
+To exchange a presentation or a graded chain complex with another program,
+use [SCC2020](../../../guides/scc2020.md). The file records grades and sparse
+matrices. You can read them back and compute the rank of a structure map.
+If you also need the names or locations of the original cells, keep those
+separately.
+
 For a small example, [save and reopen an interval view](../../../../recipes/reopen_session.md)
 keeps a persistence interval together with its representative. A saved
 selection identifies which interval we were examining. Retaining the
