@@ -53,7 +53,7 @@ try {
     'topics/encodings.html', 'collections/mathematics.html', 'collections/using.html',
     'collections/recipes.html', 'start/install.html', 'guides/optional_integrations.html',
     'collections/api.html', 'collections/using/topics/invariants.html',
-    'guides/inputs_to_objects.html', 'guides/spaces_and_maps.html',
+    'guides/inputs_to_objects.html', 'guides/scc2020.html', 'guides/spaces_and_maps.html',
     'implementation/qq_coordinates.html', 'benchmarks/phat.html',
     'contributing/index.html', 'tutorials/ring.html', 'agents/index.html',
     'agents/workflows/data_to_encoding.html', 'agents/workflows/module_maps.html',
@@ -81,6 +81,22 @@ try {
     await page.screenshot({ path: path.join(output, route.replaceAll('/', '-') + '.png') });
     checked.push(route);
   }
+
+  // File exchange, homology and operation help lead to one construction guide.
+  for (const route of ['collections/using/topics/encodings.html',
+    'collections/using/topics/data_io.html', 'collections/using/topics/persistence.html',
+    'collections/api.html']) {
+    await page.goto(base + route);
+    await page.locator('article a[href*="guides/scc2020.html"]').click();
+    assert.equal(new URL(page.url()).pathname, new URL(base + 'guides/scc2020.html').pathname);
+    if (new URL(page.url()).hash)
+      assert.equal(await page.locator(new URL(page.url()).hash).count(), 1);
+    assert.equal(await page.locator('#site-navigation a[aria-current="page"]').count(), 1);
+    assert.equal(await page.locator('#site-articles-using-encodings a[aria-current="page"]').count(), 1);
+  }
+  assert.match(await page.locator('article h1').innerText(), /SCC2020/);
+  assert.match(await page.locator('article pre').first().innerText(), /read_scc/);
+  await page.locator('article table .katex').first().waitFor();
 
   // The task guide and its original source downloads come from the same library.
   await page.goto(base + 'start/install.html');

@@ -7,6 +7,12 @@ is the natural starting point when one changing parameter and its intervals
 answer your question. It connects the input construction to the returned
 intervals, coefficient choices and retained information.
 
+If you have the boundary matrices already, the
+[SCC2020 guide](../../../guides/scc2020.md#selecting-the-homology-degree)
+shows how to recover homology in a chosen degree. When a file contains
+only part of a complex, check which degrees the producer kept. The first
+matrix in the file could be the boundary of edges or of triangles.
+
 An interval alone does not tell us which cells form a representative of its
 class. [From source cells to representative classes](../../../../tutorials/source_cells.ipynb)
 follows that correspondence back to the input. It distinguishes a cycle,

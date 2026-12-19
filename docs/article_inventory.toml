@@ -636,9 +636,21 @@ state = "existing"
 plan_ids = ["A52", "A39", "A93"]
 source = "docs/tutorials/inputs_to_objects.ipynb"
 scope = "A small filtration and an exact diagonal-strip presentation lead to finite encodings, shared space/map queries, and finite-module algebra with a supplied morphism. Explain represented domains, direct ordinary routes and the finite base of algebraic operations; site and executed download derive from this notebook."
-related = ["guide_presentations", "guide_spaces_maps", "ingestion_options", "ordinary_persistence", "square", "indicator_presentations", "math_categories", "ref_inputs", "ref_encodings"]
+related = ["guide_presentations", "guide_scc2020", "guide_spaces_maps", "ingestion_options", "ordinary_persistence", "square", "indicator_presentations", "math_categories", "ref_inputs", "ref_encodings"]
 migration = "retain"
 migration_note = "Retain a concise routing guide with equally serious raw-data and direct finite/lattice/geometric-presentation entrances. Reuse existing non-filtration sloped-region examples. Link guide_presentations for construction choices and subject guides for downstream algebra; do not turn this overview into all ingestion signatures."
+
+[[articles]]
+id = "guide_scc2020"
+title = "From an SCC2020 file to a persistence module"
+type = "library_guide"
+topics = ["encodings", "data_io", "persistence"]
+question = "How do I read a presentation from mpfree or select homology in a graded chain complex and query the resulting module?"
+state = "existing"
+source = "library:SCC2020.md"
+scope = "Interpret the ranks and grades, choose the homology degree, check the quotient maps and exchange the sparse matrices. Distinguish the size of the file from the size of the encoding grid."
+related = ["guide_inputs", "guide_presentations", "guide_spaces_maps", "lazy_inspection", "guide_data_io", "ref_io", "ref_encodings"]
+migration = "retain"
 
 [[articles]]
 id = "guide_spaces_maps"
@@ -1376,8 +1388,8 @@ topics = ["data_io"]
 question = "What does each reader or saved format preserve and validate?"
 state = "planned"
 planned_source = "docs/src/reference/io.md"
-scope = "Review method-specific inputs, returns, mathematical scope, errors and costs; API coverage and binding decisions remain owned by api_coverage.toml."
-related = ["api_coverage", "api_inventory_guide"]
+scope = "Review inputs, returns, mathematical scope, errors and costs for each method. For SCC2020 distinguish header inspection, validation, exact exchange and encoding with a chosen degree. API coverage and binding decisions remain in api_coverage.toml."
+related = ["api_coverage", "api_inventory_guide", "guide_scc2020"]
 migration = "author"
 
 [[articles]]
@@ -3088,7 +3100,7 @@ question = "How do I choose and validate a finite diagram, lattice presentation 
 state = "existing"
 source = "docs/tutorials/presentations.ipynb"
 scope = "Start from supplied mathematical spaces/maps or a region-and-matrix presentation, then compare finite-poset, integer-flange, axis-aligned and general polyhedral routes. Preserve commuting paths, boundaries, orientations, fields and the ambient classifier. Use a meaningful non-filtration example to explain supplied maps, validated draft editing and ordinary object export. Stop at a checked object ready for queries or algebra; full definitions and encoder algorithms live elsewhere."
-related = ["B46", "ref_visual_sessions", "representation_domains", "indicator_presentations", "guide_inputs", "guide_spaces_maps", "build_module", "build_presentation", "B06", "B09", "B10", "B11", "B12", "ref_modules", "ref_encodings"]
+related = ["B46", "ref_visual_sessions", "representation_domains", "indicator_presentations", "guide_inputs", "guide_scc2020", "guide_spaces_maps", "build_module", "build_presentation", "B06", "B09", "B10", "B11", "B12", "ref_modules", "ref_encodings"]
 plan_ids = ["A13", "A20", "A28", "A80", "A99"]
 migration = "review"
 

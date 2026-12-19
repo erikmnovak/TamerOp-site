@@ -26,11 +26,14 @@ function strings(row, key)
 end
 
 function repository_path(path; must_exist=true)
-    require(path isa String && !isempty(path) && !isabspath(path), "Expected repository-relative path: $path")
-    normalized = normpath(path)
+    require(path isa String, "Expected repository-relative path: $path")
+    from_library = startswith(path, "library:")
+    relative = from_library ? chopprefix(path, "library:") : path
+    require(!isempty(relative) && !isabspath(relative), "Expected repository-relative path: $path")
+    normalized = normpath(relative)
     require(first(splitpath(normalized)) != "..", "Path leaves repository: $path")
     library = get(ENV, "TAMEROP_SOURCE", joinpath(PROJECT_ROOT, "..", "TamerOp.jl"))
-    base = first(splitpath(normalized)) in ("src", "ext", "test") ? library : PROJECT_ROOT
+    base = (from_library || first(splitpath(normalized)) in ("src", "ext", "test")) ? library : PROJECT_ROOT
     resolved = joinpath(base, normalized)
     require(!must_exist || isfile(resolved), "Missing documentation/evidence file: $path")
     return resolved

@@ -67,10 +67,11 @@ unrelated imports. Selection as public API is recorded in the coverage manifest.
 The routing order is an explicit override, then the canonical owner, then the
 declaration owner. Every intended public object needs one unambiguous family.
 A planned reference path may be absent while its `reference_status` is
-`backlog`; guide and example paths must exist. Paths beginning with `src/`,
-`ext/` or `test/` resolve in the selected library checkout, while website
-paths resolve here. The checker uses `TAMEROP_SOURCE` or the adjacent
-TamerOp.jl checkout.
+`backlog`. Guide and example paths must exist. Use `library:` for guides
+owned by the selected library, as in `library:SCC2020.md`. Paths beginning
+with `src/`, `ext/` or `test/` also resolve in the library. The checker uses
+`TAMEROP_SOURCE` or the adjacent TamerOp.jl checkout. Website paths resolve
+in this repository.
 
 ## Update coverage after a change
 

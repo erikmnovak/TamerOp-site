@@ -125,6 +125,12 @@ changes records individual source hashes as well as its commit.
 Each article has one canonical source. Its website page, notebook download and
 figures derive from that source.
 
+The [SCC2020 guide](https://github.com/erikmnovak/TamerOp.jl/blob/main/SCC2020.md)
+comes from `library:SCC2020.md` in the selected TamerOp checkout. Edit the
+examples there. The site publishes them at `guides/scc2020.html`. Link to
+`guides/scc2020.md` relative to the page under `docs/src/` so the same
+link works with any checkout selected by `TAMEROP_SOURCE`.
+
 The public coding agent guide is owned by `agent/` in the selected library
 checkout. Its `library:` routes in `publication.toml` produce `agents/index.html`
 and the workflow pages. Edit that library source to change the guide. The

@@ -13,6 +13,14 @@ develops finite diagrams, lattice presentations and presentations by regions
 and a coefficient matrix. It helps you choose a description that expresses the
 spaces, maps and boundaries you intend, then check it before doing algebra.
 
+If you already have a presentation from mpfree or a graded chain complex,
+start with [From an SCC2020 file to a persistence module](../../../guides/scc2020.md).
+The first example follows two generators as one relation identifies their
+classes and another kills the remaining class. The second shows how to
+choose a homology degree when the file contains several boundary maps.
+If your copy of TamerOp lacks `read_scc`, follow the
+[installation instructions](../../../start/install.md) to use the development version.
+
 With an object in hand, [exploring spaces and maps](../../../../spaces_and_maps.md)
 connects parameter queries to finite labels and matrices. It is a good place
 to begin reading an encoding: ask for a dimension, choose a comparable pair,

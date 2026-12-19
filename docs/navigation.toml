@@ -34,7 +34,8 @@ types = ["library_guide"]
 # reader benefit, recorded beside their configuration; topical overlap is not enough.
 order = [
     "ordinary_persistence", "guide_representatives",
-    "guide_inputs", "guide_presentations", "guide_spaces_maps", "lazy_inspection", "compare_encodings",
+    "guide_inputs", "guide_presentations", "guide_scc2020",
+    "guide_spaces_maps", "lazy_inspection", "compare_encodings",
     "guide_generated_submodules", "guide_decomposition", "guide_complexes", "guide_resolutions", "guide_derived",
     "ingestion_options", "multicover", "exact_grades", "rhomboid_depth",
     "guide_slices_diagrams", "exact_matching", "guide_generalized_rank",
