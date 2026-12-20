@@ -199,12 +199,12 @@ title = "Input/output, serialization, and validation"
 question = "What does loading or saving preserve, and how do I inspect an ambiguous input?"
 owners = ["TamerOp.DataFileIO", "TamerOp.Serialization"]
 reference_pages = ["docs/src/reference/io.md", "docs/src/reference/visual_sessions.md"]
-guides = ["library:SCC2020.md", "docs/tutorials/live_inspection.ipynb", "docs/recipes/reopen_session.md", "docs/optional_integrations.md", "docs/ingestion_options.md"]
-example_sources = ["test/test_data_pipeline.jl", "test/test_visual_session_codec.jl", "test/test_visualization_a100.jl", "docs/tutorials/ordinary_analysis.ipynb"]
-example_status = "SCC2020_presentation_homology_and_exchange; A100_exact_visual_values_and_owned_sources_roundtripped; ordinary_diagram_roundtrip_tutorial_present; other_roundtrip_and_external_input_examples_needed"
+guides = ["library:FRINGE.md", "library:SCC2020.md", "docs/tutorials/live_inspection.ipynb", "docs/recipes/reopen_session.md", "docs/optional_integrations.md", "docs/ingestion_options.md"]
+example_sources = ["test/test_data_pipeline.jl", "test/test_encoding.jl", "test/test_visual_session_codec.jl", "test/test_visualization_a100.jl", "docs/tutorials/ordinary_analysis.ipynb"]
+example_status = "Fringe presentations over real, lattice and finite grades; SCC2020_presentation_homology_and_exchange; A100_exact_visual_values_and_owned_sources_roundtripped; ordinary_diagram_roundtrip_tutorial_present; other_roundtrip_and_external_input_examples_needed"
 reference_status = "backlog"
 review_status = "documented_qualified_entries_selected; format_review_pending"
-backlog = ["Cover read_scc, scc_summary, write_scc and the SCC2020 methods of encode, load_data and inspect_data_file. Link the presentation and homology examples in the SCC2020 guide.", "Document A116 save/load_persistence_diagram_json and inspect/check contracts: strict versioned data, exact grades/types, retained source/representative data, allowlisted metadata and structural validation limits; coordinate A100", "Explain inspect_data_file before loading ambiguous inputs", "Specify field, grades, maps, and provenance preserved by each format", "Document qualified external readers and optional format extensions", "A56: document any adopted Python bridge ownership/copy/layout/environment contract and what crosses as handles versus saved exact data"]
+backlog = ["Link read_fringe and write_fringe to the Fringe guide. Distinguish saving a presentation from saving an encoding with its classifier.", "Cover read_scc, scc_summary, write_scc and the SCC2020 methods of encode, load_data and inspect_data_file. Link the presentation and homology examples in the SCC2020 guide.", "Document A116 save/load_persistence_diagram_json and inspect/check contracts: strict versioned data, exact grades/types, retained source/representative data, allowlisted metadata and structural validation limits; coordinate A100", "Explain inspect_data_file before loading ambiguous inputs", "Specify field, grades, maps, and provenance preserved by each format", "Document qualified external readers and optional format extensions", "A56: document any adopted Python bridge ownership/copy/layout/environment contract and what crosses as handles versus saved exact data"]
 
 [[families]]
 id = "inspection"
@@ -380,13 +380,6 @@ binding = "TamerOp.Serialization.load_ripser_distance"
 family = "io"
 evidence = ["src/serialization/external_interop.jl", "src/DataFileIO.jl"]
 reason = "Documented distance-matrix reader also used by public file routing."
-review_status = "reference_backlog"
-
-[[qualified_apis]]
-binding = "TamerOp.Serialization.flange_from_m2"
-family = "io"
-evidence = ["src/serialization/external_cas.jl"]
-reason = "Documented Macaulay2 command adapter with a user-facing return contract."
 review_status = "reference_backlog"
 
 [[overrides]]

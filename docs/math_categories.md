@@ -361,11 +361,20 @@ even if the chosen coordinates change. A natural isomorphism means that the
 changes of basis at individual labels commute with every structure map. This
 is the comparison needed when checking a saved and reloaded module.
 
-`save_encoding_json(path, enc)` stores a finite fringe presentation. Loading
-reconstructs its image as a module on the stored finite poset. Preservation is
-up to natural isomorphism: the reconstructed stalk bases can differ from the
-original module's bases. Thus compare structure maps using stalk
-identifications `J_q`, checking `J_v * restored(u,v) = original(u,v) * J_u`.
+Suppose `H` is a fringe presentation on a finite poset `P`. The file
+written by `write_fringe("module.fringe", H)` records `P`, the column
+and row regions, the coefficient field and the matrix. If the module
+came from a filtration, how do we find the vertex of `P` corresponding
+to a grade of that filtration? The classifier gives this correspondence.
+
+For a supported encoding `enc`, `save_encoding_json("encoding.json", enc)`
+stores the finite presentation and, by default, the classifier.
+`load_encoding_json("encoding.json"; output=:fringe)` extracts just the
+presentation. Loading the encoding reconstructs the image of the
+presentation on `P` up to natural isomorphism. The reconstructed stalk
+bases can differ from the original bases. Compare the structure maps
+using stalk identifications `J_q` by checking
+`J_v * restored(u,v) = original(u,v) * J_u`.
 This equation checks that the recovered vectors continue in the same
 way through the poset. Matching dimensions would leave that question open. A restored poset is also a new
 Julia object; use an explicit `EncodingMap` sending each label to itself when a later

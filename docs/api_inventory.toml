@@ -8531,6 +8531,14 @@ target_binding = "TamerOp.Advanced.result_validation_summary"
 target_matches_owner = true
 [[curated_binding_rows]]
 declaration_owner = "TamerOp.Serialization"
+name = "FringeDocument"
+owner_binding = "TamerOp.Serialization.FringeDocument"
+owner_defined = true
+table = "ADVANCED_ONLY_API_BINDINGS"
+target_binding = "TamerOp.Advanced.FringeDocument"
+target_matches_owner = true
+[[curated_binding_rows]]
+declaration_owner = "TamerOp.Serialization"
 name = "JSONArtifactSummary"
 owner_binding = "TamerOp.Serialization.JSONArtifactSummary"
 owner_defined = true
@@ -8552,6 +8560,14 @@ owner_binding = "TamerOp.Serialization.SerializationValidationSummary"
 owner_defined = true
 table = "ADVANCED_ONLY_API_BINDINGS"
 target_binding = "TamerOp.Advanced.SerializationValidationSummary"
+target_matches_owner = true
+[[curated_binding_rows]]
+declaration_owner = "TamerOp.Serialization"
+name = "UnsupportedFringe"
+owner_binding = "TamerOp.Serialization.UnsupportedFringe"
+owner_defined = true
+table = "ADVANCED_ONLY_API_BINDINGS"
+target_binding = "TamerOp.Advanced.UnsupportedFringe"
 target_matches_owner = true
 [[curated_binding_rows]]
 declaration_owner = "TamerOp.Serialization"
@@ -8659,11 +8675,11 @@ target_binding = "TamerOp.Advanced.check_feature_metadata_json"
 target_matches_owner = true
 [[curated_binding_rows]]
 declaration_owner = "TamerOp.Serialization"
-name = "check_flange_json"
-owner_binding = "TamerOp.Serialization.check_flange_json"
+name = "check_fringe"
+owner_binding = "TamerOp.Serialization.check_fringe"
 owner_defined = true
 table = "ADVANCED_ONLY_API_BINDINGS"
-target_binding = "TamerOp.Advanced.check_flange_json"
+target_binding = "TamerOp.Advanced.check_fringe"
 target_matches_owner = true
 [[curated_binding_rows]]
 declaration_owner = "TamerOp.Serialization"
@@ -8712,14 +8728,6 @@ owner_binding = "TamerOp.Serialization.check_pipeline_json"
 owner_defined = true
 table = "ADVANCED_ONLY_API_BINDINGS"
 target_binding = "TamerOp.Advanced.check_pipeline_json"
-target_matches_owner = true
-[[curated_binding_rows]]
-declaration_owner = "TamerOp.Serialization"
-name = "check_pl_fringe_json"
-owner_binding = "TamerOp.Serialization.check_pl_fringe_json"
-owner_defined = true
-table = "ADVANCED_ONLY_API_BINDINGS"
-target_binding = "TamerOp.Advanced.check_pl_fringe_json"
 target_matches_owner = true
 [[curated_binding_rows]]
 declaration_owner = "TamerOp.Serialization"
@@ -8779,14 +8787,6 @@ target_binding = "TamerOp.Advanced.finite_fringe_from_m2"
 target_matches_owner = true
 [[curated_binding_rows]]
 declaration_owner = "TamerOp.Serialization"
-name = "flange_json_summary"
-owner_binding = "TamerOp.Serialization.flange_json_summary"
-owner_defined = true
-table = "ADVANCED_ONLY_API_BINDINGS"
-target_binding = "TamerOp.Advanced.flange_json_summary"
-target_matches_owner = true
-[[curated_binding_rows]]
-declaration_owner = "TamerOp.Serialization"
 name = "has_dense_leq"
 owner_binding = "TamerOp.Serialization.has_dense_leq"
 owner_defined = true
@@ -8811,14 +8811,6 @@ target_binding = "TamerOp.Advanced.json_artifact_summary"
 target_matches_owner = true
 [[curated_binding_rows]]
 declaration_owner = "TamerOp.Serialization"
-name = "load_flange_json"
-owner_binding = "TamerOp.Serialization.load_flange_json"
-owner_defined = true
-table = "ADVANCED_ONLY_API_BINDINGS"
-target_binding = "TamerOp.Advanced.load_flange_json"
-target_matches_owner = true
-[[curated_binding_rows]]
-declaration_owner = "TamerOp.Serialization"
 name = "load_mpp_decomposition_json"
 owner_binding = "TamerOp.Serialization.load_mpp_decomposition_json"
 owner_defined = true
@@ -8832,14 +8824,6 @@ owner_binding = "TamerOp.Serialization.load_mpp_image_json"
 owner_defined = true
 table = "ADVANCED_ONLY_API_BINDINGS"
 target_binding = "TamerOp.Advanced.load_mpp_image_json"
-target_matches_owner = true
-[[curated_binding_rows]]
-declaration_owner = "TamerOp.Serialization"
-name = "load_pl_fringe_json"
-owner_binding = "TamerOp.Serialization.load_pl_fringe_json"
-owner_defined = true
-table = "ADVANCED_ONLY_API_BINDINGS"
-target_binding = "TamerOp.Advanced.load_pl_fringe_json"
 target_matches_owner = true
 [[curated_binding_rows]]
 declaration_owner = "TamerOp.Serialization"
@@ -8867,22 +8851,6 @@ target_binding = "TamerOp.Advanced.parse_finite_fringe_json"
 target_matches_owner = true
 [[curated_binding_rows]]
 declaration_owner = "TamerOp.Serialization"
-name = "parse_flange_json"
-owner_binding = "TamerOp.Serialization.parse_flange_json"
-owner_defined = true
-table = "ADVANCED_ONLY_API_BINDINGS"
-target_binding = "TamerOp.Advanced.parse_flange_json"
-target_matches_owner = true
-[[curated_binding_rows]]
-declaration_owner = "TamerOp.Serialization"
-name = "parse_pl_fringe_json"
-owner_binding = "TamerOp.Serialization.parse_pl_fringe_json"
-owner_defined = true
-table = "ADVANCED_ONLY_API_BINDINGS"
-target_binding = "TamerOp.Advanced.parse_pl_fringe_json"
-target_matches_owner = true
-[[curated_binding_rows]]
-declaration_owner = "TamerOp.Serialization"
 name = "persistence_diagram_json_summary"
 owner_binding = "TamerOp.Serialization.persistence_diagram_json_summary"
 owner_defined = true
@@ -8899,22 +8867,6 @@ target_binding = "TamerOp.Advanced.pipeline_json_summary"
 target_matches_owner = true
 [[curated_binding_rows]]
 declaration_owner = "TamerOp.Serialization"
-name = "pl_fringe_json_summary"
-owner_binding = "TamerOp.Serialization.pl_fringe_json_summary"
-owner_defined = true
-table = "ADVANCED_ONLY_API_BINDINGS"
-target_binding = "TamerOp.Advanced.pl_fringe_json_summary"
-target_matches_owner = true
-[[curated_binding_rows]]
-declaration_owner = "TamerOp.Serialization"
-name = "save_flange_json"
-owner_binding = "TamerOp.Serialization.save_flange_json"
-owner_defined = true
-table = "ADVANCED_ONLY_API_BINDINGS"
-target_binding = "TamerOp.Advanced.save_flange_json"
-target_matches_owner = true
-[[curated_binding_rows]]
-declaration_owner = "TamerOp.Serialization"
 name = "save_mpp_decomposition_json"
 owner_binding = "TamerOp.Serialization.save_mpp_decomposition_json"
 owner_defined = true
@@ -8928,14 +8880,6 @@ owner_binding = "TamerOp.Serialization.save_mpp_image_json"
 owner_defined = true
 table = "ADVANCED_ONLY_API_BINDINGS"
 target_binding = "TamerOp.Advanced.save_mpp_image_json"
-target_matches_owner = true
-[[curated_binding_rows]]
-declaration_owner = "TamerOp.Serialization"
-name = "save_pl_fringe_json"
-owner_binding = "TamerOp.Serialization.save_pl_fringe_json"
-owner_defined = true
-table = "ADVANCED_ONLY_API_BINDINGS"
-target_binding = "TamerOp.Advanced.save_pl_fringe_json"
 target_matches_owner = true
 [[curated_binding_rows]]
 declaration_owner = "TamerOp.Serialization"
@@ -13659,6 +13603,14 @@ target_binding = "TamerOp.load_pipeline_json"
 target_matches_owner = true
 [[curated_binding_rows]]
 declaration_owner = "TamerOp.Serialization"
+name = "read_fringe"
+owner_binding = "TamerOp.Serialization.read_fringe"
+owner_defined = true
+table = "SIMPLE_API_BINDINGS"
+target_binding = "TamerOp.read_fringe"
+target_matches_owner = true
+[[curated_binding_rows]]
+declaration_owner = "TamerOp.Serialization"
 name = "read_scc"
 owner_binding = "TamerOp.Serialization.read_scc"
 owner_defined = true
@@ -13712,6 +13664,14 @@ owner_binding = "TamerOp.Serialization.scc_summary"
 owner_defined = true
 table = "SIMPLE_API_BINDINGS"
 target_binding = "TamerOp.scc_summary"
+target_matches_owner = true
+[[curated_binding_rows]]
+declaration_owner = "TamerOp.Serialization"
+name = "write_fringe"
+owner_binding = "TamerOp.Serialization.write_fringe"
+owner_defined = true
+table = "SIMPLE_API_BINDINGS"
+target_binding = "TamerOp.write_fringe"
 target_matches_owner = true
 [[curated_binding_rows]]
 declaration_owner = "TamerOp.Serialization"
@@ -65268,6 +65228,41 @@ tiers = ["simple"]
     qualified_name = "TamerOp.SIMPLE_API"
     scope = "root"
 [[objects]]
+aliases = ["TamerOp.Advanced.FringeDocument", "TamerOp.Serialization.FringeDocument"]
+canonical_binding = "TamerOp.Serialization.FringeDocument"
+canonical_owner = "TamerOp.Serialization"
+declaration_owners = ["TamerOp.Serialization"]
+defining_module = "TamerOp.Serialization"
+has_docstring = true
+intended_public = true
+kind = "type"
+tiers = ["advanced", "qualified"]
+
+    [[objects.bindings]]
+    curated_sources = ["ADVANCED_ONLY_API_BINDINGS"]
+    declaration_sources = ["ADVANCED_API"]
+    declared_advanced = true
+    declared_simple = false
+    defined = true
+    exported = true
+    has_docstring = true
+    module = "TamerOp.Advanced"
+    name = "FringeDocument"
+    qualified_name = "TamerOp.Advanced.FringeDocument"
+    scope = "advanced"
+    [[objects.bindings]]
+    curated_sources = ["ADVANCED_ONLY_API_BINDINGS"]
+    declaration_sources = []
+    declared_advanced = false
+    declared_simple = false
+    defined = true
+    exported = false
+    has_docstring = true
+    module = "TamerOp.Serialization"
+    name = "FringeDocument"
+    qualified_name = "TamerOp.Serialization.FringeDocument"
+    scope = "owner"
+[[objects]]
 aliases = ["TamerOp.Advanced.JSONArtifactSummary", "TamerOp.Serialization.JSONArtifactSummary"]
 canonical_binding = "TamerOp.Serialization.JSONArtifactSummary"
 canonical_owner = "TamerOp.Serialization"
@@ -65371,6 +65366,41 @@ tiers = ["advanced", "qualified"]
     module = "TamerOp.Serialization"
     name = "SerializationValidationSummary"
     qualified_name = "TamerOp.Serialization.SerializationValidationSummary"
+    scope = "owner"
+[[objects]]
+aliases = ["TamerOp.Advanced.UnsupportedFringe", "TamerOp.Serialization.UnsupportedFringe"]
+canonical_binding = "TamerOp.Serialization.UnsupportedFringe"
+canonical_owner = "TamerOp.Serialization"
+declaration_owners = ["TamerOp.Serialization"]
+defining_module = "TamerOp.Serialization"
+has_docstring = true
+intended_public = true
+kind = "type"
+tiers = ["advanced", "qualified"]
+
+    [[objects.bindings]]
+    curated_sources = ["ADVANCED_ONLY_API_BINDINGS"]
+    declaration_sources = ["ADVANCED_API"]
+    declared_advanced = true
+    declared_simple = false
+    defined = true
+    exported = true
+    has_docstring = true
+    module = "TamerOp.Advanced"
+    name = "UnsupportedFringe"
+    qualified_name = "TamerOp.Advanced.UnsupportedFringe"
+    scope = "advanced"
+    [[objects.bindings]]
+    curated_sources = ["ADVANCED_ONLY_API_BINDINGS"]
+    declaration_sources = []
+    declared_advanced = false
+    declared_simple = false
+    defined = true
+    exported = false
+    has_docstring = true
+    module = "TamerOp.Serialization"
+    name = "UnsupportedFringe"
+    qualified_name = "TamerOp.Serialization.UnsupportedFringe"
     scope = "owner"
 [[objects]]
 aliases = ["TamerOp.Advanced.artifact_data_kind", "TamerOp.Serialization.artifact_data_kind"]
@@ -65828,12 +65858,12 @@ tiers = ["advanced", "qualified"]
     qualified_name = "TamerOp.Serialization.check_feature_metadata_json"
     scope = "owner"
 [[objects]]
-aliases = ["TamerOp.Advanced.check_flange_json", "TamerOp.Serialization.check_flange_json"]
-canonical_binding = "TamerOp.Serialization.check_flange_json"
+aliases = ["TamerOp.Advanced.check_fringe", "TamerOp.Serialization.check_fringe"]
+canonical_binding = "TamerOp.Serialization.check_fringe"
 canonical_owner = "TamerOp.Serialization"
 declaration_owners = ["TamerOp.Serialization"]
 defining_module = "TamerOp.Serialization"
-has_docstring = false
+has_docstring = true
 intended_public = true
 kind = "function"
 tiers = ["advanced", "qualified"]
@@ -65845,10 +65875,10 @@ tiers = ["advanced", "qualified"]
     declared_simple = false
     defined = true
     exported = true
-    has_docstring = false
+    has_docstring = true
     module = "TamerOp.Advanced"
-    name = "check_flange_json"
-    qualified_name = "TamerOp.Advanced.check_flange_json"
+    name = "check_fringe"
+    qualified_name = "TamerOp.Advanced.check_fringe"
     scope = "advanced"
     [[objects.bindings]]
     curated_sources = ["ADVANCED_ONLY_API_BINDINGS"]
@@ -65857,10 +65887,10 @@ tiers = ["advanced", "qualified"]
     declared_simple = false
     defined = true
     exported = false
-    has_docstring = false
+    has_docstring = true
     module = "TamerOp.Serialization"
-    name = "check_flange_json"
-    qualified_name = "TamerOp.Serialization.check_flange_json"
+    name = "check_fringe"
+    qualified_name = "TamerOp.Serialization.check_fringe"
     scope = "owner"
 [[objects]]
 aliases = ["TamerOp.Advanced.check_include_leq_option", "TamerOp.Serialization.check_include_leq_option"]
@@ -66071,41 +66101,6 @@ tiers = ["advanced", "qualified"]
     module = "TamerOp.Serialization"
     name = "check_pipeline_json"
     qualified_name = "TamerOp.Serialization.check_pipeline_json"
-    scope = "owner"
-[[objects]]
-aliases = ["TamerOp.Advanced.check_pl_fringe_json", "TamerOp.Serialization.check_pl_fringe_json"]
-canonical_binding = "TamerOp.Serialization.check_pl_fringe_json"
-canonical_owner = "TamerOp.Serialization"
-declaration_owners = ["TamerOp.Serialization"]
-defining_module = "TamerOp.Serialization"
-has_docstring = false
-intended_public = true
-kind = "function"
-tiers = ["advanced", "qualified"]
-
-    [[objects.bindings]]
-    curated_sources = ["ADVANCED_ONLY_API_BINDINGS"]
-    declaration_sources = ["ADVANCED_API"]
-    declared_advanced = true
-    declared_simple = false
-    defined = true
-    exported = true
-    has_docstring = false
-    module = "TamerOp.Advanced"
-    name = "check_pl_fringe_json"
-    qualified_name = "TamerOp.Advanced.check_pl_fringe_json"
-    scope = "advanced"
-    [[objects.bindings]]
-    curated_sources = ["ADVANCED_ONLY_API_BINDINGS"]
-    declaration_sources = []
-    declared_advanced = false
-    declared_simple = false
-    defined = true
-    exported = false
-    has_docstring = false
-    module = "TamerOp.Serialization"
-    name = "check_pl_fringe_json"
-    qualified_name = "TamerOp.Serialization.check_pl_fringe_json"
     scope = "owner"
 [[objects]]
 aliases = ["TamerOp.Advanced.check_scc", "TamerOp.Serialization.check_scc"]
@@ -66351,41 +66346,6 @@ tiers = ["advanced", "qualified"]
     module = "TamerOp.Serialization"
     name = "finite_fringe_from_m2"
     qualified_name = "TamerOp.Serialization.finite_fringe_from_m2"
-    scope = "owner"
-[[objects]]
-aliases = ["TamerOp.Advanced.flange_json_summary", "TamerOp.Serialization.flange_json_summary"]
-canonical_binding = "TamerOp.Serialization.flange_json_summary"
-canonical_owner = "TamerOp.Serialization"
-declaration_owners = ["TamerOp.Serialization"]
-defining_module = "TamerOp.Serialization"
-has_docstring = false
-intended_public = true
-kind = "function"
-tiers = ["advanced", "qualified"]
-
-    [[objects.bindings]]
-    curated_sources = ["ADVANCED_ONLY_API_BINDINGS"]
-    declaration_sources = ["ADVANCED_API"]
-    declared_advanced = true
-    declared_simple = false
-    defined = true
-    exported = true
-    has_docstring = false
-    module = "TamerOp.Advanced"
-    name = "flange_json_summary"
-    qualified_name = "TamerOp.Advanced.flange_json_summary"
-    scope = "advanced"
-    [[objects.bindings]]
-    curated_sources = ["ADVANCED_ONLY_API_BINDINGS"]
-    declaration_sources = []
-    declared_advanced = false
-    declared_simple = false
-    defined = true
-    exported = false
-    has_docstring = false
-    module = "TamerOp.Serialization"
-    name = "flange_json_summary"
-    qualified_name = "TamerOp.Serialization.flange_json_summary"
     scope = "owner"
 [[objects]]
 aliases = ["TamerOp.Advanced.has_dense_leq", "TamerOp.Serialization.has_dense_leq"]
@@ -66681,41 +66641,6 @@ tiers = ["simple", "advanced", "qualified"]
     qualified_name = "TamerOp.load_extended_persistence_json"
     scope = "root"
 [[objects]]
-aliases = ["TamerOp.Advanced.load_flange_json", "TamerOp.Serialization.load_flange_json"]
-canonical_binding = "TamerOp.Serialization.load_flange_json"
-canonical_owner = "TamerOp.Serialization"
-declaration_owners = ["TamerOp.Serialization"]
-defining_module = "TamerOp.Serialization"
-has_docstring = true
-intended_public = true
-kind = "function"
-tiers = ["advanced", "qualified"]
-
-    [[objects.bindings]]
-    curated_sources = ["ADVANCED_ONLY_API_BINDINGS"]
-    declaration_sources = ["ADVANCED_API"]
-    declared_advanced = true
-    declared_simple = false
-    defined = true
-    exported = true
-    has_docstring = true
-    module = "TamerOp.Advanced"
-    name = "load_flange_json"
-    qualified_name = "TamerOp.Advanced.load_flange_json"
-    scope = "advanced"
-    [[objects.bindings]]
-    curated_sources = ["ADVANCED_ONLY_API_BINDINGS"]
-    declaration_sources = []
-    declared_advanced = false
-    declared_simple = false
-    defined = true
-    exported = false
-    has_docstring = true
-    module = "TamerOp.Serialization"
-    name = "load_flange_json"
-    qualified_name = "TamerOp.Serialization.load_flange_json"
-    scope = "owner"
-[[objects]]
 aliases = ["TamerOp.Advanced.load_mpp_decomposition_json", "TamerOp.Serialization.load_mpp_decomposition_json"]
 canonical_binding = "TamerOp.Serialization.load_mpp_decomposition_json"
 canonical_owner = "TamerOp.Serialization"
@@ -66880,41 +66805,6 @@ tiers = ["simple", "advanced", "qualified"]
     qualified_name = "TamerOp.load_pipeline_json"
     scope = "root"
 [[objects]]
-aliases = ["TamerOp.Advanced.load_pl_fringe_json", "TamerOp.Serialization.load_pl_fringe_json"]
-canonical_binding = "TamerOp.Serialization.load_pl_fringe_json"
-canonical_owner = "TamerOp.Serialization"
-declaration_owners = ["TamerOp.Serialization"]
-defining_module = "TamerOp.Serialization"
-has_docstring = true
-intended_public = true
-kind = "function"
-tiers = ["advanced", "qualified"]
-
-    [[objects.bindings]]
-    curated_sources = ["ADVANCED_ONLY_API_BINDINGS"]
-    declaration_sources = ["ADVANCED_API"]
-    declared_advanced = true
-    declared_simple = false
-    defined = true
-    exported = true
-    has_docstring = true
-    module = "TamerOp.Advanced"
-    name = "load_pl_fringe_json"
-    qualified_name = "TamerOp.Advanced.load_pl_fringe_json"
-    scope = "advanced"
-    [[objects.bindings]]
-    curated_sources = ["ADVANCED_ONLY_API_BINDINGS"]
-    declaration_sources = []
-    declared_advanced = false
-    declared_simple = false
-    defined = true
-    exported = false
-    has_docstring = true
-    module = "TamerOp.Serialization"
-    name = "load_pl_fringe_json"
-    qualified_name = "TamerOp.Serialization.load_pl_fringe_json"
-    scope = "owner"
-[[objects]]
 aliases = ["TamerOp.Advanced.mpp_decomposition_json_summary", "TamerOp.Serialization.mpp_decomposition_json_summary"]
 canonical_binding = "TamerOp.Serialization.mpp_decomposition_json_summary"
 canonical_owner = "TamerOp.Serialization"
@@ -67020,76 +66910,6 @@ tiers = ["advanced", "qualified"]
     qualified_name = "TamerOp.Serialization.parse_finite_fringe_json"
     scope = "owner"
 [[objects]]
-aliases = ["TamerOp.Advanced.parse_flange_json", "TamerOp.Serialization.parse_flange_json"]
-canonical_binding = "TamerOp.Serialization.parse_flange_json"
-canonical_owner = "TamerOp.Serialization"
-declaration_owners = ["TamerOp.Serialization"]
-defining_module = "TamerOp.Serialization"
-has_docstring = true
-intended_public = true
-kind = "function"
-tiers = ["advanced", "qualified"]
-
-    [[objects.bindings]]
-    curated_sources = ["ADVANCED_ONLY_API_BINDINGS"]
-    declaration_sources = ["ADVANCED_API"]
-    declared_advanced = true
-    declared_simple = false
-    defined = true
-    exported = true
-    has_docstring = true
-    module = "TamerOp.Advanced"
-    name = "parse_flange_json"
-    qualified_name = "TamerOp.Advanced.parse_flange_json"
-    scope = "advanced"
-    [[objects.bindings]]
-    curated_sources = ["ADVANCED_ONLY_API_BINDINGS"]
-    declaration_sources = []
-    declared_advanced = false
-    declared_simple = false
-    defined = true
-    exported = false
-    has_docstring = true
-    module = "TamerOp.Serialization"
-    name = "parse_flange_json"
-    qualified_name = "TamerOp.Serialization.parse_flange_json"
-    scope = "owner"
-[[objects]]
-aliases = ["TamerOp.Advanced.parse_pl_fringe_json", "TamerOp.Serialization.parse_pl_fringe_json"]
-canonical_binding = "TamerOp.Serialization.parse_pl_fringe_json"
-canonical_owner = "TamerOp.Serialization"
-declaration_owners = ["TamerOp.Serialization"]
-defining_module = "TamerOp.Serialization"
-has_docstring = true
-intended_public = true
-kind = "function"
-tiers = ["advanced", "qualified"]
-
-    [[objects.bindings]]
-    curated_sources = ["ADVANCED_ONLY_API_BINDINGS"]
-    declaration_sources = ["ADVANCED_API"]
-    declared_advanced = true
-    declared_simple = false
-    defined = true
-    exported = true
-    has_docstring = true
-    module = "TamerOp.Advanced"
-    name = "parse_pl_fringe_json"
-    qualified_name = "TamerOp.Advanced.parse_pl_fringe_json"
-    scope = "advanced"
-    [[objects.bindings]]
-    curated_sources = ["ADVANCED_ONLY_API_BINDINGS"]
-    declaration_sources = []
-    declared_advanced = false
-    declared_simple = false
-    defined = true
-    exported = false
-    has_docstring = true
-    module = "TamerOp.Serialization"
-    name = "parse_pl_fringe_json"
-    qualified_name = "TamerOp.Serialization.parse_pl_fringe_json"
-    scope = "owner"
-[[objects]]
 aliases = ["TamerOp.Advanced.persistence_diagram_json_summary", "TamerOp.Serialization.persistence_diagram_json_summary"]
 canonical_binding = "TamerOp.Serialization.persistence_diagram_json_summary"
 canonical_owner = "TamerOp.Serialization"
@@ -67160,40 +66980,52 @@ tiers = ["advanced", "qualified"]
     qualified_name = "TamerOp.Serialization.pipeline_json_summary"
     scope = "owner"
 [[objects]]
-aliases = ["TamerOp.Advanced.pl_fringe_json_summary", "TamerOp.Serialization.pl_fringe_json_summary"]
-canonical_binding = "TamerOp.Serialization.pl_fringe_json_summary"
+aliases = ["TamerOp.Advanced.read_fringe", "TamerOp.Serialization.read_fringe", "TamerOp.read_fringe"]
+canonical_binding = "TamerOp.Serialization.read_fringe"
 canonical_owner = "TamerOp.Serialization"
 declaration_owners = ["TamerOp.Serialization"]
 defining_module = "TamerOp.Serialization"
-has_docstring = false
+has_docstring = true
 intended_public = true
 kind = "function"
-tiers = ["advanced", "qualified"]
+tiers = ["simple", "advanced", "qualified"]
 
     [[objects.bindings]]
-    curated_sources = ["ADVANCED_ONLY_API_BINDINGS"]
+    curated_sources = []
     declaration_sources = ["ADVANCED_API"]
     declared_advanced = true
     declared_simple = false
     defined = true
     exported = true
-    has_docstring = false
+    has_docstring = true
     module = "TamerOp.Advanced"
-    name = "pl_fringe_json_summary"
-    qualified_name = "TamerOp.Advanced.pl_fringe_json_summary"
+    name = "read_fringe"
+    qualified_name = "TamerOp.Advanced.read_fringe"
     scope = "advanced"
     [[objects.bindings]]
-    curated_sources = ["ADVANCED_ONLY_API_BINDINGS"]
+    curated_sources = ["SIMPLE_API_BINDINGS"]
     declaration_sources = []
     declared_advanced = false
     declared_simple = false
     defined = true
     exported = false
-    has_docstring = false
+    has_docstring = true
     module = "TamerOp.Serialization"
-    name = "pl_fringe_json_summary"
-    qualified_name = "TamerOp.Serialization.pl_fringe_json_summary"
+    name = "read_fringe"
+    qualified_name = "TamerOp.Serialization.read_fringe"
     scope = "owner"
+    [[objects.bindings]]
+    curated_sources = ["SIMPLE_API_BINDINGS"]
+    declaration_sources = ["SIMPLE_API"]
+    declared_advanced = false
+    declared_simple = true
+    defined = true
+    exported = true
+    has_docstring = true
+    module = "TamerOp"
+    name = "read_fringe"
+    qualified_name = "TamerOp.read_fringe"
+    scope = "root"
 [[objects]]
 aliases = ["TamerOp.Advanced.read_scc", "TamerOp.Serialization.read_scc", "TamerOp.read_scc"]
 canonical_binding = "TamerOp.Serialization.read_scc"
@@ -67383,41 +67215,6 @@ tiers = ["simple", "advanced", "qualified"]
     qualified_name = "TamerOp.save_extended_persistence_json"
     scope = "root"
 [[objects]]
-aliases = ["TamerOp.Advanced.save_flange_json", "TamerOp.Serialization.save_flange_json"]
-canonical_binding = "TamerOp.Serialization.save_flange_json"
-canonical_owner = "TamerOp.Serialization"
-declaration_owners = ["TamerOp.Serialization"]
-defining_module = "TamerOp.Serialization"
-has_docstring = true
-intended_public = true
-kind = "function"
-tiers = ["advanced", "qualified"]
-
-    [[objects.bindings]]
-    curated_sources = ["ADVANCED_ONLY_API_BINDINGS"]
-    declaration_sources = ["ADVANCED_API"]
-    declared_advanced = true
-    declared_simple = false
-    defined = true
-    exported = true
-    has_docstring = true
-    module = "TamerOp.Advanced"
-    name = "save_flange_json"
-    qualified_name = "TamerOp.Advanced.save_flange_json"
-    scope = "advanced"
-    [[objects.bindings]]
-    curated_sources = ["ADVANCED_ONLY_API_BINDINGS"]
-    declaration_sources = []
-    declared_advanced = false
-    declared_simple = false
-    defined = true
-    exported = false
-    has_docstring = true
-    module = "TamerOp.Serialization"
-    name = "save_flange_json"
-    qualified_name = "TamerOp.Serialization.save_flange_json"
-    scope = "owner"
-[[objects]]
 aliases = ["TamerOp.Advanced.save_mpp_decomposition_json", "TamerOp.Serialization.save_mpp_decomposition_json"]
 canonical_binding = "TamerOp.Serialization.save_mpp_decomposition_json"
 canonical_owner = "TamerOp.Serialization"
@@ -67582,41 +67379,6 @@ tiers = ["simple", "advanced", "qualified"]
     qualified_name = "TamerOp.save_pipeline_json"
     scope = "root"
 [[objects]]
-aliases = ["TamerOp.Advanced.save_pl_fringe_json", "TamerOp.Serialization.save_pl_fringe_json"]
-canonical_binding = "TamerOp.Serialization.save_pl_fringe_json"
-canonical_owner = "TamerOp.Serialization"
-declaration_owners = ["TamerOp.Serialization"]
-defining_module = "TamerOp.Serialization"
-has_docstring = true
-intended_public = true
-kind = "function"
-tiers = ["advanced", "qualified"]
-
-    [[objects.bindings]]
-    curated_sources = ["ADVANCED_ONLY_API_BINDINGS"]
-    declaration_sources = ["ADVANCED_API"]
-    declared_advanced = true
-    declared_simple = false
-    defined = true
-    exported = true
-    has_docstring = true
-    module = "TamerOp.Advanced"
-    name = "save_pl_fringe_json"
-    qualified_name = "TamerOp.Advanced.save_pl_fringe_json"
-    scope = "advanced"
-    [[objects.bindings]]
-    curated_sources = ["ADVANCED_ONLY_API_BINDINGS"]
-    declaration_sources = []
-    declared_advanced = false
-    declared_simple = false
-    defined = true
-    exported = false
-    has_docstring = true
-    module = "TamerOp.Serialization"
-    name = "save_pl_fringe_json"
-    qualified_name = "TamerOp.Serialization.save_pl_fringe_json"
-    scope = "owner"
-[[objects]]
 aliases = ["TamerOp.Advanced.scc_grades", "TamerOp.Serialization.scc_grades"]
 canonical_binding = "TamerOp.Serialization.scc_grades"
 canonical_owner = "TamerOp.Serialization"
@@ -67768,6 +67530,53 @@ tiers = ["advanced", "qualified"]
     name = "serialization_validation_summary"
     qualified_name = "TamerOp.Serialization.serialization_validation_summary"
     scope = "owner"
+[[objects]]
+aliases = ["TamerOp.Advanced.write_fringe", "TamerOp.Serialization.write_fringe", "TamerOp.write_fringe"]
+canonical_binding = "TamerOp.Serialization.write_fringe"
+canonical_owner = "TamerOp.Serialization"
+declaration_owners = ["TamerOp.Serialization"]
+defining_module = "TamerOp.Serialization"
+has_docstring = true
+intended_public = true
+kind = "function"
+tiers = ["simple", "advanced", "qualified"]
+
+    [[objects.bindings]]
+    curated_sources = []
+    declaration_sources = ["ADVANCED_API"]
+    declared_advanced = true
+    declared_simple = false
+    defined = true
+    exported = true
+    has_docstring = true
+    module = "TamerOp.Advanced"
+    name = "write_fringe"
+    qualified_name = "TamerOp.Advanced.write_fringe"
+    scope = "advanced"
+    [[objects.bindings]]
+    curated_sources = ["SIMPLE_API_BINDINGS"]
+    declaration_sources = []
+    declared_advanced = false
+    declared_simple = false
+    defined = true
+    exported = false
+    has_docstring = true
+    module = "TamerOp.Serialization"
+    name = "write_fringe"
+    qualified_name = "TamerOp.Serialization.write_fringe"
+    scope = "owner"
+    [[objects.bindings]]
+    curated_sources = ["SIMPLE_API_BINDINGS"]
+    declaration_sources = ["SIMPLE_API"]
+    declared_advanced = false
+    declared_simple = true
+    defined = true
+    exported = true
+    has_docstring = true
+    module = "TamerOp"
+    name = "write_fringe"
+    qualified_name = "TamerOp.write_fringe"
+    scope = "root"
 [[objects]]
 aliases = ["TamerOp.Advanced.write_scc", "TamerOp.Serialization.write_scc", "TamerOp.write_scc"]
 canonical_binding = "TamerOp.Serialization.write_scc"
@@ -94771,19 +94580,19 @@ qualified_name = "TamerOp.Serialization.feature_schema_header"
 reason = "documented_local_binding_outside_curated_tables"
 review_required = true
 [[owner_candidates]]
-candidate_identity = "TamerOp.Serialization.flange_from_m2"
+candidate_identity = "TamerOp.Serialization.fringe_header"
 canonical_binding = ""
 explicit_public = false
 exported = false
-has_docstring = true
+has_docstring = false
 imported_from_child = false
 intended_public = false
 kind = "function"
 known_public_object = false
 module = "TamerOp.Serialization"
-name = "flange_from_m2"
-qualified_name = "TamerOp.Serialization.flange_from_m2"
-reason = "documented_local_binding_outside_curated_tables"
+name = "fringe_header"
+qualified_name = "TamerOp.Serialization.fringe_header"
+reason = "nonunderscore_local_binding_requires_intent_review"
 review_required = true
 [[owner_candidates]]
 candidate_identity = "TamerOp.Serialization.load_boundary_complex_json"
@@ -97278,10 +97087,10 @@ undefined_curated_owner_bindings = []
 
 [source]
 algorithm = "sha256"
-fingerprint = "b9047482e0b0fab7929afbdfa372cd07f5078cce0030fb53599edbf359097087"
+fingerprint = "d3b476c7f1037a374f2cda44418fe60b30f50399f17fb7a7dee3bc3b4ee76993"
 
     [source.files]
-    "Project.toml" = "d7c0a27d7eb296e48c4b6ba678052fd5a1bfa92b29d244b67e2fa48f4a65f568"
+    "Project.toml" = "db2a3e62305a2492c1a916c408791c30cfdd429778e5ade0c1715cf4427266ce"
     "ext/TamerOpArrowExt.jl" = "be3f36af66428d5b269837a7852389df540a933237bf9eb257cf045b3c3b905a"
     "ext/TamerOpCSVExt.jl" = "7ca16ca4892ecebfeb3550e853bc1b8236c5477220cec0ed0a0a24ee4fde8a9f"
     "ext/TamerOpCairoMakieExt.jl" = "7229114833eeda37822bfa71d71982889530ed5571bdbf110877aa209f3e837c"
@@ -97335,14 +97144,14 @@ fingerprint = "b9047482e0b0fab7929afbdfa372cd07f5078cce0030fb53599edbf359097087"
     "ext/visualization_wgl_transport.jl" = "dc6b18077bb897e5fcabb46f98e81c2ea5910105319370abca0c3a922f7390e3"
     "ext/visualization_wgl_volume.jl" = "cbe75432738b7cabc362b95755d52156346885fa5b300ca60c10311e3e892ac4"
     "site:docs/build_scripts/api_inventory.jl" = "624ac2343495eb60d635f64c29ec83fa290ad302ad4a3e4a1175392b23de0777"
-    "src/APISurface.jl" = "807623893f6484c06423ea6cf17df0eca114bba9326759067f684e9317ead006"
+    "src/APISurface.jl" = "8b3b2d39a66f740d0170101c167ccd76d7f210691e34c31999dca92d0ff0acfd"
     "src/AbelianCategories.jl" = "45428b0cb96596d352c100c13150ddb3cb27b1ebfa77d4a5fb489bae285c82e3"
     "src/ChainComplexes.jl" = "1470fb6ff25992d2ac44b443faf8e23ddef5b53f16b0274c032040e713402c45"
     "src/ChangeOfPosets.jl" = "14d16bcd4a8cfc5db72d5c3f9ef4b4665f50da68296fe54374c81c3cc3e75465"
     "src/CohomologicalCoordinates.jl" = "9664edc916d7b0b4ce90eba88411ff66fbc94bd4567680544cdbbbd028a0b70a"
     "src/CohomologyProducts.jl" = "2e5c2512f8d1fa53c9764ec399ae96d40d7e49f540e9623bab9e48dfc9b79ff1"
     "src/CoreModules.jl" = "cb6faa84f32f1171e137a65ab2e90909e05e3802a43cd335b9d17b873c0d2387"
-    "src/DataFileIO.jl" = "aa464595bf16a40f504cbd8ab56465c1d208b7586a2deb25d7147519ad15e931"
+    "src/DataFileIO.jl" = "bd5e2dfda8616c26727e515c806308ed9a7ab5b93786a924dd5c17cf2fa63aec"
     "src/DataIngestion.jl" = "b50eb8b09b1884b2093adab8fcc912abbde0cd5b7f5c9a39a3eedf600e757d19"
     "src/DataTypes.jl" = "d42396037e45cf6545fc98fb7b4cdacfb6c6eb8bcb9324da56aa4caf69c63604"
     "src/DerivedFunctors.jl" = "afb22aa68f06c055fbe8c3fd447556f76d30cf24ad9d82626037743389ed1bc0"
@@ -97363,14 +97172,14 @@ fingerprint = "b9047482e0b0fab7929afbdfa372cd07f5078cce0030fb53599edbf359097087"
     "src/Interleavings.jl" = "7d21a96ab67f0a60db0cbab365bfd7dd1760ae7afdc5fe84515599da434eb74e"
     "src/IntervalApproximations.jl" = "e1aadb3c0d4aadb72964ab21704b2260a3103c59f35375a936b5fa607a65d43f"
     "src/IntervalDecompositions.jl" = "abe6deb22e0e2c4b41b607f87692990d40b886bf9185c2feaa8814b9da6f38cc"
-    "src/InvariantCore.jl" = "b6f911227b1b3cbd9a191b07a7dc166560fbad060befa4e49066ce965b0e9231"
+    "src/InvariantCore.jl" = "ce93ba35017f5a6ea5ecfe703ab85f255abe40b81eae01f47b4bb2fd7d1857b0"
     "src/Invariants.jl" = "92a01f78c088c60a8bf963b609115a82c23b85f07a2500460c9e4d82a6e1ab28"
     "src/JordanInvariants.jl" = "895c6f158f80b78e55135cfa931de39b36cc7f442334831084b2ee21353291c7"
     "src/ModuleComplexes.jl" = "4e5c8378c61470d88c442dd8c0dd17576f8fae367b56e7eb7d85a3243cb0dbf4"
     "src/Modules.jl" = "2d7936c5e50bef4a433dcd10a53acaf73537c66c0ed4cf03a5f83e2757d5c0fb"
     "src/MorphismMatchings.jl" = "d778597d45ee5e4a993ca52d2d44d99f067b709b886a7a9be373490206febf7a"
     "src/MultiparameterImages.jl" = "5820a0977a442b7335df641eefa5a0788833130db1379e3d237631e1595079b6"
-    "src/Options.jl" = "639c843f958c9da1edecd0feaae191b939c98c687760ff9a0a48a0217544ef78"
+    "src/Options.jl" = "689211e5eb60911326968686a5c4e8b74fae7441441dbef4974517e4b4e1f18d"
     "src/OrdinaryPersistence.jl" = "5741edd6dd959e633448ff3e9e8486296a9530099e2c1e3fec8c889566f1b565"
     "src/PLBackend.jl" = "1bd0945eec967e99495fc4895a668c2e712bd0e101e93a211d2dd746d1dfa659"
     "src/PLPolyhedra.jl" = "5a54e0861161c1272f1b5612f22cec56b004ffdb23a692f6d4fc47dcf6bdf350"
@@ -97379,7 +97188,7 @@ fingerprint = "b9047482e0b0fab7929afbdfa372cd07f5078cce0030fb53599edbf359097087"
     "src/RankExact.jl" = "6b1929cc3b6447d867018d06db6b5ed9d7210c119da53168bde474aeddb7e221"
     "src/RegionGeometry.jl" = "bca5e220131f34bd7a4544e3fc11b2e72fd7e465232e58157a79adf71f2eeb0f"
     "src/Results.jl" = "96c9d8db02d9c8cd2c51bd241b316233cb33bc331a5512561773736c9a907e25"
-    "src/Serialization.jl" = "d9a1bb385f0448f5b0160042b98d1a80dcf594e923df8797352f63a08ad898d2"
+    "src/Serialization.jl" = "63a7a1146185fa8cec46c939b34328a8be3ef3570d2c85526d6e179efe2d39c4"
     "src/SignedMeasures.jl" = "d717d0798e6c4640fcee73ccfcd26be12a16eb6308c25da290dcae2f08f13373"
     "src/SimplicialReduction.jl" = "0eec400bcd7e1dc57ee5ea681f6dee8b4e66c262eee32cbee1911b4282a15f53"
     "src/SliceInvariants.jl" = "148f1193e517b36c489679742418dc6d83622ce4765458390dbb95a2461a895f"
@@ -97387,10 +97196,10 @@ fingerprint = "b9047482e0b0fab7929afbdfa372cd07f5078cce0030fb53599edbf359097087"
     "src/Stability.jl" = "df6028568c8398e399fa3b6f4851f7864b5125f0d8a8c0e4f3fa4957c76d0b5d"
     "src/Stats.jl" = "5dd777f4143962b57221bc1f524a51b88a1bc8ed16aeed0ac1ececa6dc5ef668"
     "src/SyntheticData.jl" = "b7f6b0c438fc5a513d9ab0c6067a5f1f16eb08e9fde2a677afb8278251feb4e7"
-    "src/TamerOp.jl" = "9c612e59aad6d1dc201c43583beb73248a8ce8990dcdac687a21667845a20754"
+    "src/TamerOp.jl" = "11f38f3f50234782d4d0a478571cb4c84be2664d6ae20022139229312d24f631"
     "src/TemporalPersistence.jl" = "b4e1f56398ef4aabe086cf6f04cd9235d31a8c62768fea4032e436cf580ab127"
     "src/Visualization.jl" = "c2b7f244b474cdff4822e1e28e9d17259d122b4857c94d7dcc614fc61eb50d76"
-    "src/Workflow.jl" = "f48f63502e862f6bbafd92bd9c0686bfa02df6d34242ba3b355d70996f50175f"
+    "src/Workflow.jl" = "e6db788aca957d313cb142c8273ca2006b576ed63f60c2236ad69178c83de589"
     "src/ZigzagPersistence.jl" = "80ed4cb43cbf0add0e98fd7c7843d3d141181a9c62cbf4bbc01cc4df65453bf4"
     "src/ZnEncoding.jl" = "d2c58dca25a61a87dffd6981eee479b1a7477b850d5ae56354057098864af256"
     "src/abelian_categories/propagation.jl" = "6ecfc1899fed19c8be98db8c8e57386f9e2a4351df19e06269b25e5d54292494"
@@ -97480,7 +97289,7 @@ fingerprint = "b9047482e0b0fab7929afbdfa372cd07f5078cce0030fb53599edbf359097087"
     "src/invariant_core/exact_backends.jl" = "4fc281c317ff0284367b7c9754a5c7fea7f59d2168fe991658db3a08c85fa6e7"
     "src/invariant_core/options_helpers.jl" = "7de00b5ec0b020198a564f37ab91f01274ac35cc695213604afe0b1ee4b7ba40"
     "src/invariant_core/packed_barcodes.jl" = "924f603b9c7a422910f57b8efc829d8d31125194e201098c550d2fc0399c4474"
-    "src/invariant_core/rank_api.jl" = "d3212b1c6a51aba456250fe2c4a785596e6caf024879341fdf3d981449d58883"
+    "src/invariant_core/rank_api.jl" = "702c25777461e922310d203e4a6089534b89c3b91d18ee388b16788021638dc1"
     "src/invariant_core/rank_cache.jl" = "24e9deb634007345618ca673223851fee0fcc7b53f10b71e3ca8ce17264f0a46"
     "src/invariant_core/shared_types.jl" = "8c6d1e9bb0ccf0279b58ad92636166b6d27d0f04504776fa39196bac3403d943"
     "src/invariants/algebraic_support.jl" = "fe90b000deeed3faea26867ed21bcf645f3abbee5d3badc569f7f09f61709969"
@@ -97524,19 +97333,29 @@ fingerprint = "b9047482e0b0fab7929afbdfa372cd07f5078cce0030fb53599edbf359097087"
     "src/precompile_workloads.jl" = "cca84801fc5ac5facb27d905173289a32d4f0d8d5e2bfe8c5b4ae2d9f02adcf0"
     "src/pruning/certificates.jl" = "7fa771227a6ac20fa697e97c718b924a98ef10491d14698330731f3e30ea09c5"
     "src/pruning/construction.jl" = "9c577a4a3212ced68be4bc8d5a126c54490bf3bc333a56c82b17408f188cc77b"
-    "src/results/provenance.jl" = "521c84d32b5cb1b3236f7434a21219929940f47d896949e263ecb041037e985d"
+    "src/results/provenance.jl" = "939f150e6b7b67f65eca1681c2631b7601fbd3abcc05621154c18da5c3f24ce2"
     "src/serialization/coordinates.jl" = "46ed9775e37578ed9518d1d8fba10ceec102a2130973797a375da402f90b4bc9"
-    "src/serialization/external_cas.jl" = "54ed4f2b49b374cba651da203dc49cdb3f407d9230797007487fa6220a062510"
-    "src/serialization/external_interop.jl" = "ab5488e07c83423238a048947d0948d432ffc6ccb541de378cdc3c914cf013c0"
-    "src/serialization/external_scc.jl" = "eb62ea472f9cbf3beeabd9116358fb67b7ac686e010c9c3328b535756bd02b18"
+    "src/serialization/external_cas.jl" = "98383999409a7004e89e17e04805ddeef066722e00ca444fb5f59889285dcc9b"
+    "src/serialization/external_fringe.jl" = "1ed5e445482547f59f2b6ed806f2da02a8d00bb20a5f11a7c32fb8399d46e70d"
+    "src/serialization/external_interop.jl" = "4ad2129bf1d50540864964cb574682b48cf2d440baa85afaa39d143b9f00afa4"
+    "src/serialization/external_scc.jl" = "024c9b9c8da0a64f3c38ce900b2742a75baa7b38cc7c175776f99caa726adfba"
+    "src/serialization/fringe_chains.jl" = "7a64805676a6e6a96924603209a8ac16e3d9ed6297da16e2d5bd256f32155dbd"
+    "src/serialization/fringe_discrete.jl" = "f7a7b204d3588622d9ee453887658f30689e6a6a4e80ce3cd470d68da3236f5c"
+    "src/serialization/fringe_export.jl" = "2be8f6fe7cff5a26bdce0877bad378643d60ae52ceb37ebfee25d2609fe1752b"
+    "src/serialization/fringe_finite.jl" = "600e1cc7510ee362f3994abb301bcdfef8f023592629b0c8c18593092b76019d"
+    "src/serialization/fringe_formulas.jl" = "a720aba2af7ac448caedc1ffd72298f30a02fce49f93e93f5f06a2b43bb0fa14"
+    "src/serialization/fringe_geometry.jl" = "1516b73d970801803aabf359ab30c4539782719da2f06468c8bdc41b602d8ac3"
+    "src/serialization/fringe_lists.jl" = "7ed4f9c14dd1dbf2b7a51591beae8ab37caf0ab64a930c25387e8433b7bbbed8"
+    "src/serialization/fringe_matrices.jl" = "f3be0098991b80eb37e5e4458889d5c0e264f923064290ad15e073cd6f842785"
+    "src/serialization/fringe_queries.jl" = "d4321ed0518a57250d8190ed7ce2ebd499b1b5bfe4119404d8e75af87d0f44e6"
     "src/serialization/owned_datasets.jl" = "564d2e39fe11e56a1a821bca73f6a8302344d752d19bbf663e4bae2160bc02bd"
-    "src/serialization/owned_encodings.jl" = "7564c715bd5a4e6b6641ff69353091270f8e319715ac65272596dd48ec6aa0ef"
+    "src/serialization/owned_encodings.jl" = "82adae1ff105dfa9fdd41071d857985fa37a999f72a57e30ef6be7251cf83a5e"
     "src/serialization/owned_mppi.jl" = "142bd796df725d214970d7f6668da7c3dc0287d1ed92975d02777176a8a2a74c"
     "src/serialization/owned_persistence.jl" = "74e030e8f39e91e79939e91db455ba0fb07594cf767cba20e70ff2c4c21ed940"
     "src/serialization/owned_visual_sessions.jl" = "f1b563f2a55bf9dafcc256abf173f2b7681bad09cd864f043623dd8f42992282"
     "src/serialization/owned_visual_sources.jl" = "1d8a3c48e6e6308972847679097ce8959e96fb3b3a2aabc66fbd08c5e26fd8f6"
     "src/serialization/owned_visual_values.jl" = "1fb83cd19072566ef2bb1e4e2cb198f32f35f638045a7f121fe889d6ca89664a"
-    "src/serialization/shared.jl" = "b3c45f6a1c6736f432a276ab4c2c6df7fe8bed0c5550d3cb2948f1961cd4fa56"
+    "src/serialization/shared.jl" = "0fa8eac00840ec6aa16d10858a71b982a41fe4bec19e460795a6d17e49f7bbba"
     "src/signed_measures/convolution.jl" = "139616b8af10ff31bb332b13ef13a60dca929c9021c8c7412724f6769f168c1c"
     "src/signed_measures/transport.jl" = "fbe89b33767b0bcc504838c7fa6dce47c21b8e7c4fbc2cb47a02566729d956e8"
     "src/slice_invariants/exact_grades.jl" = "d3b8822e033156e2349953e492e1c801d62e2b12ae2d9ec7d7c09151296f3544"
@@ -97641,35 +97460,35 @@ fingerprint = "b9047482e0b0fab7929afbdfa372cd07f5078cce0030fb53599edbf359097087"
     "src/zigzag_persistence/reduction.jl" = "6f9af9a5cb554f842b83fa9dca363dec485b891b1ed7f877df0ccc863c78d9f0"
 
 [totals]
-advanced_binding_names = 1424
-advanced_binding_rows = 1435
-advanced_declarations = 1667
+advanced_binding_names = 1417
+advanced_binding_rows = 1428
+advanced_declarations = 1662
 advanced_exported_constants = 0
-advanced_exported_functions = 1361
+advanced_exported_functions = 1354
 advanced_exported_modules = 55
-advanced_exported_types = 443
+advanced_exported_types = 445
 advanced_exported_undefineds = 0
-advanced_exports = 1859
+advanced_exports = 1854
 canonical_constants = 2
-canonical_functions = 1376
+canonical_functions = 1369
 canonical_modules = 56
-canonical_objects = 1877
-canonical_objects_with_docstrings = 1400
-canonical_types = 443
+canonical_objects = 1872
+canonical_objects_with_docstrings = 1399
+canonical_types = 445
 canonical_undefineds = 0
-intended_public_objects = 1876
-intended_public_objects_with_docstrings = 1399
-inventoried_bindings = 4128
+intended_public_objects = 1871
+intended_public_objects_with_docstrings = 1398
+inventoried_bindings = 4120
 owner_candidates = 800
-public_bindings = 4127
-qualified_curated_owner_bindings = 1828
+public_bindings = 4119
+qualified_curated_owner_bindings = 1823
 reconciliation_only_objects = 1
 root_exported_constants = 2
-root_exported_functions = 339
+root_exported_functions = 341
 root_exported_modules = 1
 root_exported_types = 98
 root_exported_undefineds = 0
-root_exports = 440
-simple_binding_names = 437
-simple_binding_rows = 437
-simple_declarations = 434
+root_exports = 442
+simple_binding_names = 439
+simple_binding_rows = 439
+simple_declarations = 436
