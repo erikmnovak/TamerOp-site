@@ -12,10 +12,10 @@ optional skill for Codex or Claude Code.
 
 ## Create an environment
 
-A Julia environment records the packages used by your work, allowing you to
-reopen it later with the same versions. Create one in a folder of your choice
-and install the latest version of TamerOp. This example uses `tamerop-work`
-under your home directory:
+For a new analysis, install the registered release of TamerOp from Julia's
+General registry. A Julia environment records the packages used by your
+analysis so that you can reopen it with the same versions. Here we create
+one in a folder called `tamerop-work` under your home directory.
 
 ```julia
 import Pkg
@@ -23,14 +23,15 @@ workdir = joinpath(homedir(), "tamerop-work")
 mkpath(workdir)
 cd(workdir)
 Pkg.activate(workdir)
-Pkg.add(url="https://github.com/erikmnovak/TamerOp.jl", rev="main")
+Pkg.add("TamerOp")
 ```
 
 `Pkg`, Julia's package manager, downloads TamerOp and its dependencies and
 records them in `Project.toml` and `Manifest.toml`. Keep those files with your
 work. Installation can take several minutes while Julia downloads dependencies
 and precompiles code for later use. Once it finishes, later sessions can load
-the package without repeating `Pkg.add`.
+the package without repeating `Pkg.add`. Run `Pkg.status("TamerOp")` to see
+which version you installed.
 
 Check the installation with a small computation:
 
@@ -40,7 +41,7 @@ diagram = OP.cubical_persistence([0 0 0; 0 5 0; 0 0 0])
 OP.finite_intervals(diagram; dim=1)
 ```
 
-The result is `[(0, 5)]`: the outer squares surround a hole at zero, and the
+The result is `[(0, 5)]`. The outer squares surround a hole at zero, and the
 central square fills it at five. The [ring lesson](../../tutorials/ring.ipynb)
 develops the interpretation with figures.
 
@@ -86,17 +87,40 @@ notebook so you can reopen the environment. From a terminal in that folder,
 
 ## Update your installation
 
-With your work environment active, run the following to obtain the latest
-version of TamerOp:
+If you installed TamerOp from General, the following commands select the
+newest release compatible with your environment. If `Pkg.status("TamerOp")`
+shows `#main`, see [the development version](#try-the-development-version).
 
 ```julia
 import Pkg
+Pkg.activate(joinpath(homedir(), "tamerop-work"))
 Pkg.update("TamerOp")
 ```
 
 Restart Julia before loading the updated code. For an analysis you need to
 reproduce, keep its environment files and use `Pkg.instantiate()` to recover
 the recorded dependencies instead of updating them.
+
+## Try the development version
+
+This site is built from the library's `main` branch. Some examples may use
+features listed as unreleased in the
+[changelog](https://github.com/erikmnovak/TamerOp.jl/blob/main/CHANGELOG.md).
+To try one of those features, start a fresh Julia session and install the
+development version in a separate folder. This keeps your analysis in
+`tamerop-work` on its recorded versions.
+
+```julia
+import Pkg
+Pkg.activate(joinpath(homedir(), "tamerop-dev"))
+Pkg.add(url="https://github.com/erikmnovak/TamerOp.jl", rev="main")
+Pkg.status("TamerOp")
+```
+
+If the status shows the repository URL and `#main`, `Pkg.update("TamerOp")`
+follows that branch. To switch an environment that tracks `main` back to
+registered releases, activate it and run `Pkg.free("TamerOp")`. Restart
+Julia before loading the new version.
 
 ## Read before running
 
