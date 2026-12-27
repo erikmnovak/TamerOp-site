@@ -52,15 +52,21 @@ the induced order. Pair collection is linear in the finite source before
 sorting; storing and checking the explicit relation uses quadratic space and
 time in the number of distinct pairs, in addition to the order query costs.
 
-A common refinement supplied with this result restricts both modules to $J$.
-Without it, different finite bases lead to an abstract product and restrictions
-on the entire product. Specialized product computations can reuse repeated
-blocks, but they preserve that meaning. Neither construction silently
-intersects continuous classifier fibers. Establishing which pairs occur over
-an infinite parameter space requires more information than a finite sample.
+When $S$ is the common domain of two grids, the thresholds of both grids
+partition each axis into intervals. Both labels are constant on each product
+of intervals. Collecting pairs on this partition therefore accounts for
+every parameter. A joint classifier defined only on a finite sample would
+answer a different question, even if it happened to produce the same pairs.
+
+Given the joint encoding, `common_refinement(A, B, joint)` checks both
+projection equations on the source before restricting the modules to $J$.
+Calling `common_refinement(A, B; realized=true)` constructs the joint
+encoding as part of the calculation. With the default options and different
+finite bases, `common_refinement(A, B)` restricts the modules to the full
+product.
 
 The pair panel reflects the distinction. Outlines mark pairs that belong to
-the actual comparison base; a supplied finite witness determines which pairs
+the actual comparison base. A supplied joint encoding determines which pairs
 occur on its source. If the optional Cartesian background exceeds its display
 budget, it is omitted with a notice while the actual common pairs remain.
 An absent drawing cell does not assert that a stalk is zero.
@@ -96,9 +102,7 @@ To choose representatives, take a left inverse `J` of `N`, so `J*N=I`, and put
 a vector in `S` for each quotient coordinate. In the rational elimination
 route, the identity block on free rows of the nullspace basis supplies this
 left inverse by row selection. Other field routes use the corresponding field
-linear algebra. These equalities describe the exact field calculation;
-`RealField` uses its declared tolerances for nullspaces and coordinate solves,
-as explained in [numerical algebra](../numerical_algebra.md).
+linear algebra. Both nullspaces and coordinate solves use exact arithmetic.
 
 A diagram map `F` that preserves relations induces the quotient matrix
 `Q_target * F * W_source`. This follows a quotient vector to its chosen
