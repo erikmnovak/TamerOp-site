@@ -222,7 +222,7 @@ links = [
 [[groups]]
 id = "algebra-and-inspection"
 title = "Work with modules and maps"
-description = "The category determines which objects and maps a calculation concerns. With that setting specified, choose the spaces and maps to compute; when using floating coefficients, examine how numerical rank decisions affect the answer."
+description = "The category determines which objects and maps a calculation concerns. Choose the spaces and maps to compute, then compare exact ranks with numerical estimates."
 links = [
     {title = "Computing interval multiplicities and splittings", source = "tutorials/decomposition.ipynb"},
     {title = "Categories and derived computations", source = "math_categories.md"},

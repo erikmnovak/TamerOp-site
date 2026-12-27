@@ -608,8 +608,8 @@ through the computed prefix. It tests each cover/hull for minimality and the
 terminal kernel/cokernel for completion. A valid nonminimal resolution is
 viewable and labelled `:nonminimal`; malformed or inexact prefixes are rejected.
 A nonzero terminal kernel/cokernel gives `:truncated`. Missing higher degrees
-are never padded with zero rows. Exact fields use exact coefficients and rank;
-`RealField` uses its declared equality tolerances and numerical-rank backend.
+are never padded with zero rows. Ranks and equations are checked exactly
+over the rational or prime field of the resolution.
 Verification is fresh and does not trust cached minimality summaries.
 
 `grades` supplies one finite real coordinate pair per finite vertex. Its
@@ -733,8 +733,7 @@ coordinates, a representative `r` and an explicit preimage `w` satisfying
 `z = r + d(w)`. A zero class is identified as a boundary, including the zero
 vector. Coordinates and witnesses are noncanonical and have no minimum-support
 guarantee. Empty spaces retain their zero-dimensional shapes. Tables state the
-coefficient field, and `RealField` inputs retain their tolerance policy; their
-membership/equality results are numerical checks.
+coefficient field used for the exact membership and equality checks.
 
 The selected chain map is checked before its quotient map is formed. The image
 vector and its target class use actual component matrices. Module-valued
@@ -854,8 +853,8 @@ The metadata records `dimensions` (or `nothing` for an unknown page),
 adds its matrix, kernel, image, rank, incoming matrix, local quotient
 representatives and both endpoints' next dimensions under `selected`.
 Matrices/dimensions in a specification are snapshots, not a mutation interface
-for the source sequence. Numerical fields retain their declared tolerances;
-exact-field equations and ranks use that field's arithmetic.
+for the source sequence. Ranks and equations use the arithmetic of the
+sequence's coefficient field.
 
 ### Live page navigation
 
@@ -1188,11 +1187,9 @@ range about zero. The horizontal strip axis is the probe index, with no spatial
 interpolation. The readout retains exact selected parameters and authored and
 recorded construction, field, degree, orientation, window and approximation data.
 
-For `RealField`, rank uses the field's `atol` and `rtol`. The readout also reports
-ranks with both tolerances multiplied by 1/2 and 2. This is a sensitivity check,
-not a condition estimate, error bound, or exact-rank certificate. Stalk dimensions
-may themselves depend on earlier numerical choices. No cross-characteristic
-invariance is assumed.
+Each rank is exact over the field of its case. The
+[comparison lesson](../../tutorials/comparisons.ipynb) also shows how to
+examine the effect of a numerical cutoff separately in Julia.
 
 Ordinary intervals preserve multiplicity and sublevel/superlevel endpoint
 conventions. The common display `window` defaults to the finite interval endpoints

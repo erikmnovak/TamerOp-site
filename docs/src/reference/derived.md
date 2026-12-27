@@ -154,14 +154,13 @@ compatible resolution coordinates. Passing to another encoding category
 requires its own functor and comparison hypotheses.
 
 Raw `CochainComplex`, `DoubleComplex` and `SpectralSequence` objects retain
-their field, including custom `RealField` tolerances. Constructors from matrices
-accept `field=...` and infer a default only when none is supplied. Their
+their field. Matrix constructors infer it from the coefficient type. Their
 provenance reports `field_source=:stored_field` and `base_poset=nothing`,
 because matrices alone do not retain a module's finite base. An explicitly
 reindexed Tor spectral sequence cannot recover discarded base information.
 Keep the module or derived container when that context will be needed later.
-The [numerical algebra guide](../../numerical_algebra.md) explains how the
-field's tolerances enter coordinate and equation checks.
+The [numerical algebra guide](../../numerical_algebra.md) compares an exact
+rank with the result of applying a cutoff to a floating point copy.
 
 ## Compose Ext classes
 
@@ -243,8 +242,7 @@ associativity on homology, and both unit identities when `unit_coords` is
 supplied. Its report states the verified degree range. Leibniz checks include
 the extra incoming boundary degree needed for that range. These checks do not
 assert strict associativity on chains or a unit that was never supplied.
-Exact fields use exact equations; `RealField` uses its declared tolerances
-and rejects nonfinite data.
+These checks use exact arithmetic in the coefficient field.
 
 ## Visualization requests
 

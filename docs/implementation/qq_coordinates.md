@@ -111,15 +111,12 @@ directly:
 using TamerOp
 
 FL = TamerOp.FieldLinAlg
-field = TamerOp.CoreModules.QQField()
 K = Rational{BigInt}
 
 B = K[1 2; 2 4; 0 1]
 y = K[1, 2, -1]
-factor = FL.factor_fullcolumn(field, B;
-                              backend=:julia_exact, cache=false)
-x = FL.solve_fullcolumn(field, B, y;
-                       factor, backend=:julia_exact)
+factor = FL.factor_fullcolumn(B; backend=:julia_exact, cache=false)
+x = FL.solve_fullcolumn(B, y; factor, backend=:julia_exact)
 @assert x == K[3, -1]
 ```
 
@@ -259,7 +256,7 @@ specifies the implementation that will apply it. Without such a factor, a
 direct solve can instead use TamerOp's modular method: solve in prime fields
 first, then recover a rational answer from those solutions.
 
-For `solve_fullcolumn(field, B, Y)`, the selection rules are:
+For `solve_fullcolumn(B, Y)`, the selection rules are:
 
 | Request | Selected route |
 | :--- | :--- |

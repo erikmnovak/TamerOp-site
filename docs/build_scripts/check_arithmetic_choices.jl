@@ -1,6 +1,7 @@
 # Check the website's prepared arithmetic examples against the library.
 import TamerOp as OP
 import JSON3
+import LinearAlgebra
 using Test
 
 const A = OP.Advanced
@@ -11,25 +12,24 @@ cases = JSON3.read(read(ARGS[1], String))
     @testset "Numerical cutoff and exact rank" begin
         matrix = [1.0 0.0; 0.0 1e-14]
         exact = OP.QQ[1 0; 0 1//big(10)^14]
-        @test FL.rank(OP.CoreModules.QQField(), exact) == 2
+        @test FL.rank(exact) == 2
         for state in cases.cutoff
-            field = OP.CoreModules.RealField(Float64; atol=Float64(state.atol), rtol=0.0)
-            @test FL.rank(field, matrix; backend=:float_dense_svd) == state.rank
-            @test size(FL.nullspace(field, matrix; backend=:float_dense_svd), 2) == state.nullity
+            atol = Float64(state.atol)
+            @test LinearAlgebra.rank(matrix; atol, rtol=0.0) == state.rank
+            @test size(LinearAlgebra.nullspace(matrix; atol, rtol=0.0), 2) == state.nullity
         end
     end
     @testset "Exact candidate and membership certificate" begin
-        field = OP.CoreModules.QQField()
         B = OP.QQ[1 2; 2 4; 0 1]
-        factor = FL.factor_fullcolumn(field, B; backend=:julia_exact, cache=false)
+        factor = FL.factor_fullcolumn(B; backend=:julia_exact, cache=false)
         for state in cases.certificate
             y = OP.QQ[1, state.y2, -1]
             candidate = OP.QQ[3, -1]
             @test B * candidate - y == OP.QQ[0, state.residual, 0]
             if state.accepted
-                @test FL.solve_fullcolumn(field, B, y; factor, backend=:julia_exact) == candidate
+                @test FL.solve_fullcolumn(B, y; factor, backend=:julia_exact) == candidate
             else
-                @test_throws ErrorException FL.solve_fullcolumn(field, B, y; factor, backend=:julia_exact)
+                @test_throws ErrorException FL.solve_fullcolumn(B, y; factor, backend=:julia_exact)
             end
         end
     end
