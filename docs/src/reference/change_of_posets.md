@@ -35,9 +35,15 @@ coefficient field.
 | `restriction(pi, enc)` | `enc` is on `P`. Returns a `ModuleTranslationResult` on `Q`, retaining `enc` and `pi`. No ambient classifier into `Q` is inferred. |
 | `pushforward_left(pi, enc)` | `enc` is on `Q`. Returns its left Kan extension on `P` in a `ModuleTranslationResult`, retaining the original result and the postcomposed classifier when available. |
 | `pushforward_right(pi, enc)` | Returns the right Kan extension of an encoding on `Q`, with the same wrapper and classifier convention. |
-| `Advanced.joint_encoding(left, right)` | The two monotone classifiers must have the same labelled finite source. Returns the occurring label pairs with the induced product order, without constructing the full product. |
+| `Advanced.joint_encoding(left, right)` | Pass two encodings on a common domain, or two classifiers with the same labelled finite source. Returns the pairs of labels attained on that source, ordered as in the product. |
 | `common_refinement(A, B)` | Restricts both modules to a common finite base. When their bases differ, this is the abstract product; no intersections of continuous fibers are computed. |
-| `common_refinement(A, B, joint)` | Uses the supplied finite joint image. Its projection targets must be the original module bases. |
+| `common_refinement(A, B, joint)` | Checks that the joint classifier recovers both original classifiers through the projections, then restricts the modules to the joint image. |
+
+For two grids on the same domain, `common_refinement(A, B; realized=true)`
+builds the joint image and restricts both modules in one call. Use
+`Advanced.joint_encoding(A, B)` first when you also need the joint
+classifier for inspection. The [comparison lesson](../../tutorials/compare_encodings.ipynb)
+works through nine pairs of labels on the nonnegative plane.
 
 The workflow calls on encodings accept `cache=:auto`, or `cache=sc` for a
 `SessionCache` that retains reusable preparation. Restriction and Kan operations
@@ -99,13 +105,14 @@ A translation result already retains its source and rejects `sources`.
 Compatibility checks compare fields, labelled posets and actual maps;
 incompatible inputs raise `ArgumentError`.
 
-`joint=witness` supplies evidence of which pairs occur on a declared finite
-source. A `JointEncodingResult` already serves as its own witness. The witness
+`joint=witness` indicates which pairs occur on the declared source.
+A `JointEncodingResult` already serves as its own witness. The witness
 targets must be the displayed posets, and a realized common base must have
 exactly the witness's projected pairs. Without a witness, metadata reports how
 the base was constructed but does not declare absent Cartesian pairs unrealized.
-No finite witness by itself proves completeness over an unenumerated ambient
-parameter space.
+A classifier defined only on sampled points establishes which pairs occur
+at those points. To cover the entire domain of two grids, supply the grids
+themselves when constructing the joint encoding.
 
 `comparison=f` supplies a `PMorphism` between the two modules restricted to
 the common base. Its direction defaults to `:left_to_right`;
@@ -145,9 +152,8 @@ pairs have no forward square.
 | `matrix_limit=(12,12)` | Crops displayed entries while retaining the full matrices. |
 
 Matrices have source columns and target rows in the stored module coordinates.
-Comparisons over rational and prime fields are exact. With `RealField`, equations
-use `atol + rtol * max(maxabs(left), maxabs(right))`, and ranks use the field's
-numerical rank policy. Agreement within tolerance is a numerical statement.
+TamerOp checks equations and computes ranks exactly over the rational or
+prime field of the modules.
 
 Preparation validates supplied modules and cover maps, materializing lazy
 encodings when necessary. Session navigation reuses that preparation, although

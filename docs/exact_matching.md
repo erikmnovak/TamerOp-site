@@ -191,9 +191,8 @@ has value zero. For the rational arrangement route, the window also has to fit
 its floating query storage; the algebraic coordinate route retains exact window
 storage. A finite floating coordinate means its represented binary value, not
 an intended decimal value. Geometry uses `Rational{BigInt}` or `AlgebraicReal`,
-including predicates, intersections and cost comparisons. Linear algebra over
-the coefficient field retains its separate contract: exact fields give exact
-barcode ranks; `RealField` uses its numerical rank policy.
+including predicates, intersections and cost comparisons. Barcode ranks are exact
+over the rational or prime field of the module.
 
 Every essential bar is cut at the window exit. Thus a finite answer is not a
 claim that the unrestricted matching distance is finite. The windowed and
@@ -379,7 +378,7 @@ summands = map(rectangles) do (lo, hi)
                   for y in coordinates for x in coordinates]
     maps = Dict((a,b) => fill(one(QQ), dimensions[b], dimensions[a])
                 for (a,b) in OA.cover_edges(P))
-    OA.PModule{QQ}(P, dimensions, maps; field=OP.CoreModules.QQField())
+    OA.PModule{QQ}(P, dimensions, maps)
 end
 encM = OP.EncodingResult(P, OA.direct_sum(summands[1], summands[2]), classifier)
 encN = OP.EncodingResult(P, summands[3], classifier)
